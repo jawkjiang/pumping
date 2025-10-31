@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "description": "电力系统常量参数（火电、水电、输电线路）",
+    "source": "PSP_Input.xlsx",
+    "generated_at": "2025-10-30T20:47:10.787503",
+    "note": "储能电站容量（B1, B2等）是优化决策变量，不在此常量表中"
+  },
+  "thermal_units": {
+    "G1": {
+      "pmin_mw": 0.0,
+      "pmax_mw": 3000.0,
+      "cost_coef": 40.0,
+      "ramp_up_mw": 2000.0,
+      "ramp_down_mw": 2000.0
+    },
+    "G2": {
+      "pmin_mw": 0.0,
+      "pmax_mw": 2000.0,
+      "cost_coef": 60.0,
+      "ramp_up_mw": 1500.0,
+      "ramp_down_mw": 1500.0
+    },
+    "G3": {
+      "pmin_mw": 0.0,
+      "pmax_mw": 1200.0,
+      "cost_coef": 80.0,
+      "ramp_up_mw": 1200.0,
+      "ramp_down_mw": 1200.0
+    },
+    "G4": {
+      "pmin_mw": 0.0,
+      "pmax_mw": 1000.0,
+      "cost_coef": 80.0,
+      "ramp_up_mw": 1000.0,
+      "ramp_down_mw": 1000.0
+    }
+  },
+  "hydro_units": {
+    "H1": {
+      "pmin_mw": 0.0,
+      "pmax_mw": 1800.0,
+      "daily_limit_mwh": 8640.0,
+      "ramp_up_mw": 9999.0,
+      "ramp_down_mw": 9999.0
+    },
+    "H2": {
+      "pmin_mw": 0.0,
+      "pmax_mw": 1200.0,
+      "daily_limit_mwh": 5760.0,
+      "ramp_up_mw": 9999.0,
+      "ramp_down_mw": 9999.0
+    }
+  },
+  "transmission_lines": {
+    "L1": {
+      "from_bus": 1,
+      "to_bus": 4,
+      "reactance": 0.08600000000000001,
+      "capacity_mw": 6000.0
+    },
+    "L2": {
+      "from_bus": 1,
+      "to_bus": 2,
+      "reactance": 0.05666666666666667,
+      "capacity_mw": 6000.0
+    },
+    "L3": {
+      "from_bus": 2,
+      "to_bus": 3,
+      "reactance": 0.01233333333333333,
+      "capacity_mw": 6000.0
+    },
+    "L4": {
+      "from_bus": 2,
+      "to_bus": 4,
+      "reactance": 0.06566666666666666,
+      "capacity_mw": 1320.0
+    },
+    "L5": {
+      "from_bus": 3,
+      "to_bus": 6,
+      "reactance": 0.005999999999999999,
+      "capacity_mw": 6000.0
+    },
+    "L6": {
+      "from_bus": 5,
+      "to_bus": 6,
+      "reactance": 0.04666666666666667,
+      "capacity_mw": 6000.0
+    },
+    "L7": {
+      "from_bus": 4,
+      "to_bus": 5,
+      "reactance": 0.01233333333333333,
+      "capacity_mw": 6000.0
+    }
+  }
+}

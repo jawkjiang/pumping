@@ -1,0 +1,16 @@
+\ Model x1_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0xa8737475b1b3152a
+Minimize
+ 
+Subject To
+ c_e_x350_: x22 + x166 - x351 - x352 = 0
+ c_e_x690_: x352 + 17.64705882352941 x691 = 0
+ c_e_x738_: x351 + 11.62790697674419 x739 = 0
+Bounds
+ x166 >= 1000
+ x351 free
+ x352 free
+ x691 >= -3.141592653589793
+ x739 >= -3.141592653589793
+End

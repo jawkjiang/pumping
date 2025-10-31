@@ -1,0 +1,35 @@
+# --- Figure geometry ---
+figure.figsize : 7, 7
+figure.dpi     : 300
+savefig.dpi    : 300
+
+# --- Typography (Chinese-capable) ---
+# Order matters: use SimHei/Noto/YaHei if present; fallback to Arial Unicode MS or DejaVu Sans.
+font.family       : sans-serif
+font.sans-serif   : SimHei, Noto Sans CJK SC, Microsoft YaHei, Arial Unicode MS, Source Han Sans SC, DejaVu Sans, Arial, Liberation Sans, Helvetica, FreeSans
+font.serif        : Noto Serif CJK SC, SimSun, Songti SC, DejaVu Serif, Times New Roman
+font.monospace    : JetBrains Mono, Consolas, Courier New, DejaVu Sans Mono, Liberation Mono
+axes.unicode_minus: False
+
+# --- Title/label/ticks/legend ---
+axes.titlesize    : 14
+axes.labelsize    : 14
+xtick.labelsize   : 12
+ytick.labelsize   : 12
+legend.fontsize   : 12
+figure.titlesize  : 14
+
+# Embed TrueType fonts in vector outputs
+pdf.fonttype      : 42
+ps.fonttype       : 42
+
+# --- Lines/axes defaults (conservative) ---
+lines.linewidth   : 1.5
+lines.markersize  : 5
+axes.spines.top   : False
+axes.spines.right : False
+
+# Math text
+# Keep DejaVu math to avoid missing glyphs; it coexists with CJK UI fonts.
+mathtext.fontset  : dejavusans
+mathtext.default  : regular
