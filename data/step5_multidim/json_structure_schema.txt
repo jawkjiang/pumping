@@ -1,0 +1,525 @@
+
+================================================================================
+                        API响应JSON结构模式
+================================================================================
+
+说明：
+- <int>/<float>: 数值类型
+- <string>: 字符串类型
+- <boolean>: 布尔类型
+- "... (N more items)": 表示数组中还有N个相同结构的元素
+
+完整结构：
+{
+  "timestamp": "<string: '20251102_210246'>",
+  "converged": "<bool>",
+  "iterations": "<int>",
+  "gap_percent": "<float>",
+  "total_cost_yuan_per_year": "<float>",
+  "investment_cost_yuan_per_year": "<float>",
+  "operation_cost_yuan_per_year": "<float>",
+  "psh_configuration": {
+    "PSH_B1": {
+      "installed": "<bool>",
+      "power_capacity_mw": "<float>",
+      "energy_capacity_mwh": "<float>"
+    },
+    "PSH_B2": {
+      "installed": "<bool>",
+      "power_capacity_mw": "<float>",
+      "energy_capacity_mwh": "<float>"
+    },
+    "PSH_B3": {
+      "installed": "<bool>",
+      "power_capacity_mw": "<float>",
+      "energy_capacity_mwh": "<float>"
+    },
+    "PSH_B4": {
+      "installed": "<bool>",
+      "power_capacity_mw": "<float>",
+      "energy_capacity_mwh": "<float>"
+    },
+    "PSH_B5": {
+      "installed": "<bool>",
+      "power_capacity_mw": "<float>",
+      "energy_capacity_mwh": "<float>"
+    },
+    "PSH_B6": {
+      "installed": "<bool>",
+      "power_capacity_mw": "<float>",
+      "energy_capacity_mwh": "<float>"
+    }
+  },
+  "typical_day_results": [
+    {
+      "day_index": "<int>",
+      "weight": "<float>",
+      "operation_cost_yuan_per_day": "<float>",
+      "cost_breakdown": {
+        "thermal_cost": "<float>",
+        "curtailment_penalty": "<float>",
+        "load_shed_penalty": "<float>"
+      },
+      "physical_metrics": {
+        "load_shedding_mwh": "<float>",
+        "curtailment_mwh": "<float>"
+      },
+      "performance_indicators": {
+        "renewable_utilization": "<float>",
+        "supply_reliability": "<float>",
+        "line_margin": "<float>",
+        "max_line_loading": "<float>"
+      },
+      "hourly_dispatch": {
+        "thermal_generation": {
+          "G1": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "G2": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "G3": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "G4": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "hydro_generation": {
+          "H1": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "H2": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "psh_charge": {
+          "PSH_B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "psh_discharge": {
+          "PSH_B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "psh_energy": {
+          "PSH_B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "renewable_actual": {
+          "B3": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "renewable_curtail": {
+          "B3": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "load": {
+          "B3": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "load_shed": {
+          "B1": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B2": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B3": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B4": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B5": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "line_flow": {
+          "L1": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "L2": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "L3": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "L4": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "L5": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "L6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "L7": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        }
+      }
+    },
+    {
+      "day_index": "<int>",
+      "weight": "<float>",
+      "operation_cost_yuan_per_day": "<float>",
+      "cost_breakdown": {
+        "thermal_cost": "<float>",
+        "curtailment_penalty": "<float>",
+        "load_shed_penalty": "<float>"
+      },
+      "physical_metrics": {
+        "load_shedding_mwh": "<float>",
+        "curtailment_mwh": "<float>"
+      },
+      "performance_indicators": {
+        "renewable_utilization": "<float>",
+        "supply_reliability": "<float>",
+        "line_margin": "<float>",
+        "max_line_loading": "<float>"
+      },
+      "hourly_dispatch": {
+        "thermal_generation": {
+          "G1": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "G2": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "G3": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "G4": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "hydro_generation": {
+          "H1": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "H2": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "psh_charge": {
+          "PSH_B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "psh_discharge": {
+          "PSH_B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "psh_energy": {
+          "PSH_B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "renewable_actual": {
+          "B3": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "renewable_curtail": {
+          "B3": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "load": {
+          "B3": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "load_shed": {
+          "B1": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B2": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B3": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B4": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B5": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "B6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        },
+        "line_flow": {
+          "L1": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "L2": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "L3": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "L4": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "L5": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "L6": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ],
+          "L7": [
+            "<float>",
+            "<float>",
+            "... (22 more items)"
+          ]
+        }
+      }
+    },
+    "... (8 more items)"
+  ],
+  "iteration_history": [
+    {
+      "iteration": "<int>",
+      "lower_bound": "<float>",
+      "upper_bound": "<float>",
+      "gap_percent": "<float>",
+      "investment_cost": "<float>",
+      "operation_cost": "<float>"
+    },
+    {
+      "iteration": "<int>",
+      "lower_bound": "<float>",
+      "upper_bound": "<float>",
+      "gap_percent": "<float>",
+      "investment_cost": "<float>",
+      "operation_cost": "<float>"
+    },
+    "... (8 more items)"
+  ],
+  "capacity_evolution": [
+    {
+      "iteration": "<int>",
+      "capacities": {
+        "PSH_B1": {
+          "installed": "<bool>",
+          "power_capacity_mw": "<float>",
+          "energy_capacity_mwh": "<float>"
+        },
+        "PSH_B2": {
+          "installed": "<bool>",
+          "power_capacity_mw": "<float>",
+          "energy_capacity_mwh": "<float>"
+        },
+        "PSH_B3": {
+          "installed": "<bool>",
+          "power_capacity_mw": "<float>",
+          "energy_capacity_mwh": "<float>"
+        },
+        "PSH_B4": {
+          "installed": "<bool>",
+          "power_capacity_mw": "<float>",
+          "energy_capacity_mwh": "<float>"
+        },
+        "PSH_B5": {
+          "installed": "<bool>",
+          "power_capacity_mw": "<float>",
+          "energy_capacity_mwh": "<float>"
+        },
+        "PSH_B6": {
+          "installed": "<bool>",
+          "power_capacity_mw": "<float>",
+          "energy_capacity_mwh": "<float>"
+        }
+      }
+    },
+    {
+      "iteration": "<int>",
+      "capacities": {
+        "PSH_B1": {
+          "installed": "<bool>",
+          "power_capacity_mw": "<float>",
+          "energy_capacity_mwh": "<float>"
+        },
+        "PSH_B2": {
+          "installed": "<bool>",
+          "power_capacity_mw": "<float>",
+          "energy_capacity_mwh": "<float>"
+        },
+        "PSH_B3": {
+          "installed": "<bool>",
+          "power_capacity_mw": "<float>",
+          "energy_capacity_mwh": "<float>"
+        },
+        "PSH_B4": {
+          "installed": "<bool>",
+          "power_capacity_mw": "<float>",
+          "energy_capacity_mwh": "<float>"
+        },
+        "PSH_B5": {
+          "installed": "<bool>",
+          "power_capacity_mw": "<float>",
+          "energy_capacity_mwh": "<float>"
+        },
+        "PSH_B6": {
+          "installed": "<bool>",
+          "power_capacity_mw": "<float>",
+          "energy_capacity_mwh": "<float>"
+        }
+      }
+    },
+    "... (8 more items)"
+  ]
+}
+================================================================================
+数据规模：
+- PSH站点: 3-5个
+- 典型日: 10天
+- 每日小时: 24小时
+- 迭代历史: 5-100条
+
+节省Token技巧：
+向其他LLM传递时，只发送需要的部分：
+  result['typical_day_results'][0]['hourly_dispatch']  # 仅第一天时序
+  result['iteration_history']                          # 仅收敛历史
+  result['psh_configuration']                          # 仅PSH配置
+================================================================================

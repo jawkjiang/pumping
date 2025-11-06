@@ -1,0 +1,239 @@
+{
+  "timestamp": "20251102_134229",
+  "converged": true,
+  "iterations": 6,
+  "gap_percent": 0.1818145036284887,
+  "total_cost_yuan_per_year": 2364.304216985349,
+  "investment_cost_yuan_per_year": 0.0,
+  "operation_cost_yuan_per_year": 2364.304216985349,
+  "psh_configuration": {
+    "PSH_B1": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B2": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B3": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B4": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B5": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B6": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    }
+  },
+  "weighted_average_objectives": {
+    "economic_yuan_per_day": 0.0,
+    "curtailment_ratio": 0.0012713874479507274,
+    "support_score": 0.1880048501530496,
+    "security_ratio": 0.23920847975829299
+  },
+  "typical_day_results": [
+    {
+      "day_index": 0,
+      "weight": 0.0027397260273972,
+      "objectives": {
+        "economic": 0.0,
+        "economic_normalized": -0.09090909090909094,
+        "curtailment_ratio": 0.0,
+        "curtailment_pwl": 0.0,
+        "curtailment_normalized": -0.42632622738416787,
+        "support_score": 0.35087007455950625,
+        "support_pwl": 4.78304460284543,
+        "support_normalized": 51.39950251381751,
+        "security_ratio": 0.40572598698757245,
+        "security_pwl": 6.629396356282529,
+        "security_normalized": 98.51266015719773
+      },
+      "load_shedding_mwh": 73700.13852373807,
+      "curtailment_mwh": 0.0
+    },
+    {
+      "day_index": 1,
+      "weight": 0.0027397260273972,
+      "objectives": {
+        "economic": 0.0,
+        "economic_normalized": -0.0892857142857143,
+        "curtailment_ratio": 0.0,
+        "curtailment_pwl": 0.0,
+        "curtailment_normalized": -0.39283136464657786,
+        "support_score": 0.016570675961121065,
+        "support_pwl": 0.094129862893099,
+        "support_normalized": -0.8857588384107457,
+        "security_ratio": 0.1484952781651575,
+        "security_pwl": 1.1029074315373293,
+        "security_normalized": 11.34669696702625
+      },
+      "load_shedding_mwh": 2000.0732033768036,
+      "curtailment_mwh": 0.0
+    },
+    {
+      "day_index": 2,
+      "weight": 0.0027397260273972,
+      "objectives": {
+        "economic": 0.0,
+        "economic_normalized": -0.08771929824561406,
+        "curtailment_ratio": 0.16315984039560705,
+        "curtailment_pwl": 1.2752554701462677,
+        "curtailment_normalized": 34.03804888097895,
+        "support_score": 0.0,
+        "support_pwl": 0.0,
+        "support_normalized": -1.3140012041529916,
+        "security_ratio": 0.29114929840486625,
+        "security_pwl": 3.3062068978868,
+        "security_normalized": 47.47112317399113
+      },
+      "load_shedding_mwh": 0.0,
+      "curtailment_mwh": 12312.125777119416
+    },
+    {
+      "day_index": 3,
+      "weight": 0.0027397260273972,
+      "objectives": {
+        "economic": 0.0,
+        "economic_normalized": -0.08620689655172416,
+        "curtailment_ratio": 0.0,
+        "curtailment_pwl": 0.0,
+        "curtailment_normalized": -0.8453866394231716,
+        "support_score": 0.321397842805922,
+        "support_pwl": 4.026441175129984,
+        "support_normalized": 32.39544060980881,
+        "security_ratio": 0.3616512530940482,
+        "security_pwl": 5.135468380227472,
+        "security_normalized": 73.19288323488352
+      },
+      "load_shedding_mwh": 49696.602769293604,
+      "curtailment_mwh": 0.0
+    },
+    {
+      "day_index": 4,
+      "weight": 0.0520547945205479,
+      "objectives": {
+        "economic": 0.0,
+        "economic_normalized": -0.08474576271186443,
+        "curtailment_ratio": 0.0,
+        "curtailment_pwl": 0.0,
+        "curtailment_normalized": -0.7231229442733622,
+        "support_score": 0.03512972828016854,
+        "support_pwl": 0.19955471425804003,
+        "support_normalized": 0.38161407983285833,
+        "security_ratio": 0.15045241140576404,
+        "security_pwl": 1.1224405516078297,
+        "security_normalized": 11.546677371847792
+      },
+      "load_shedding_mwh": 4210.424401685272,
+      "curtailment_mwh": 0.0
+    },
+    {
+      "day_index": 5,
+      "weight": 0.210958904109589,
+      "objectives": {
+        "economic": 0.0,
+        "economic_normalized": -0.08333333333333336,
+        "curtailment_ratio": 0.0,
+        "curtailment_pwl": 0.0,
+        "curtailment_normalized": -0.6317555566379447,
+        "support_score": 0.1304082995237682,
+        "support_pwl": 0.9335124780265931,
+        "support_normalized": 7.936734938781211,
+        "security_ratio": 0.19347561976605349,
+        "security_pwl": 1.639822005094205,
+        "security_normalized": 19.817566214077633
+      },
+      "load_shedding_mwh": 16881.639368260443,
+      "curtailment_mwh": 0.0
+    },
+    {
+      "day_index": 6,
+      "weight": 0.1068493150684931,
+      "objectives": {
+        "economic": 0.0,
+        "economic_normalized": -0.0819672131147541,
+        "curtailment_ratio": 0.0077152968745233886,
+        "curtailment_pwl": 0.04382680819312268,
+        "curtailment_normalized": 1.0515567950298863,
+        "support_score": 0.14047425218385784,
+        "support_pwl": 1.0277859117882302,
+        "support_normalized": 10.937135232235853,
+        "security_ratio": 0.23455330424903573,
+        "security_pwl": 2.251827090244798,
+        "security_normalized": 34.55715421135116
+      },
+      "load_shedding_mwh": 17513.545226863815,
+      "curtailment_mwh": 415.66563860370366
+    },
+    {
+      "day_index": 7,
+      "weight": 0.1863013698630137,
+      "objectives": {
+        "economic": 0.0,
+        "economic_normalized": -0.08064516129032258,
+        "curtailment_ratio": 0.0,
+        "curtailment_pwl": 0.0,
+        "curtailment_normalized": -0.573303418174687,
+        "support_score": 0.1532284008046537,
+        "support_pwl": 1.1558235903164438,
+        "support_normalized": 15.430387997884935,
+        "security_ratio": 0.21302376917504692,
+        "security_pwl": 1.9193847471222156,
+        "security_normalized": 32.714259617958604
+      },
+      "load_shedding_mwh": 18220.673771256825,
+      "curtailment_mwh": 0.0
+    },
+    {
+      "day_index": 8,
+      "weight": 0.273972602739726,
+      "objectives": {
+        "economic": 0.0,
+        "economic_normalized": -0.07936507936507936,
+        "curtailment_ratio": 0.0,
+        "curtailment_pwl": 0.0,
+        "curtailment_normalized": -0.5143299899168684,
+        "support_score": 0.20698836395026682,
+        "support_pwl": 1.826190711685554,
+        "support_normalized": 27.075882306921788,
+        "security_ratio": 0.2441465958681411,
+        "security_pwl": 2.399959241410789,
+        "security_normalized": 51.24709332515488
+      },
+      "load_shedding_mwh": 28900.17369609955,
+      "curtailment_mwh": 0.0
+    },
+    {
+      "day_index": 9,
+      "weight": 0.1589041095890411,
+      "objectives": {
+        "economic": 0.0,
+        "economic_normalized": -0.078125,
+        "curtailment_ratio": 0.0,
+        "curtailment_pwl": 0.0,
+        "curtailment_normalized": -0.466357645314424,
+        "support_score": 0.3556407642580971,
+        "support_pwl": 4.938994004996918,
+        "support_normalized": 58.91177879614527,
+        "security_ratio": 0.35,
+        "security_pwl": 4.754602676005732,
+        "security_normalized": 87.24172447541788
+      },
+      "load_shedding_mwh": 62589.62719540282,
+      "curtailment_mwh": 0.0
+    }
+  ]
+}

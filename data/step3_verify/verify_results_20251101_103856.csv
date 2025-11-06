@@ -1,0 +1,366 @@
+﻿day_index,feasible,objective,operation_cost,method,reason,iis_constrs
+1,True,615689.9089349364,615689.9089349364,single_layer,,
+2,True,1208683.834305532,1208683.834305532,single_layer,,
+3,True,1641423.9476902147,1641423.9476902147,single_layer,,
+4,True,3871893.531619982,3871893.531619982,single_layer,,
+5,True,2531254.7537041674,2531254.7537041674,single_layer,,
+6,True,5904991.2027886165,5904991.2027886165,single_layer,,
+7,True,4857639.165017247,4857639.165017247,single_layer,,
+8,True,5265079.624381101,5265079.624381101,single_layer,,
+9,True,4784777.404575764,4784777.404575764,single_layer,,
+10,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t9', 'dc_powerflow_L1_t15', 'dc_powerflow_L1_t16', 'dc_powerflow_L1_t17', 'dc_powerflow_L1_t18']"
+11,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t0', 'dc_powerflow_L1_t5', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t15', 'dc_powerflow_L1_t16', 'dc_powerflow_L1_t19']"
+12,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'power_balance_B1_t0', 'power_balance_B2_t0', 'power_balance_B3_t0', 'power_balance_B4_t0', 'power_balance_B5_t0', 'power_balance_B6_t0', 'power_balance_B1_t1', 'power_balance_B2_t1']"
+13,True,7845972.529955028,7845972.529955028,single_layer,,
+14,True,6970420.262307945,6970420.262307945,single_layer,,
+15,True,6838494.794244219,6838494.794244219,single_layer,,
+16,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t0', 'dc_powerflow_L1_t1', 'dc_powerflow_L1_t4', 'dc_powerflow_L1_t5', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t9']"
+17,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'power_balance_B1_t0', 'power_balance_B2_t0', 'power_balance_B3_t0', 'power_balance_B4_t0', 'power_balance_B5_t0', 'power_balance_B6_t0', 'power_balance_B1_t1', 'power_balance_B2_t1']"
+18,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t0', 'dc_powerflow_L1_t3', 'dc_powerflow_L1_t5', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t11', 'dc_powerflow_L1_t12', 'dc_powerflow_L1_t14']"
+19,True,7599086.468544448,7599086.468544448,single_layer,,
+20,True,6348383.948727519,6348383.948727519,single_layer,,
+21,True,1693256.6751373813,1693256.6751373813,single_layer,,
+22,True,1692778.077481088,1692778.077481088,single_layer,,
+23,True,2836853.8818357657,2836853.8818357657,single_layer,,
+24,True,2188010.088147092,2188010.088147092,single_layer,,
+25,True,7772481.236276478,7772481.236276478,single_layer,,
+26,True,3302002.4739656644,3302002.4739656644,single_layer,,
+27,True,5637754.355167363,5637754.355167363,single_layer,,
+28,True,2909434.232477617,2909434.232477617,single_layer,,
+29,True,4523422.179148222,4523422.179148222,single_layer,,
+30,True,5196939.120901518,5196939.120901518,single_layer,,
+31,True,5562983.415331751,5562983.415331751,single_layer,,
+32,True,5407674.342903243,5407674.342903243,single_layer,,
+33,True,3284272.796854799,3284272.796854799,single_layer,,
+34,True,3431624.1106438874,3431624.1106438874,single_layer,,
+35,True,1262195.350593701,1262195.350593701,single_layer,,
+36,True,1497262.3870738277,1497262.3870738277,single_layer,,
+37,True,1573270.6535452823,1573270.6535452823,single_layer,,
+38,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t9', 'dc_powerflow_L1_t10', 'dc_powerflow_L1_t11', 'dc_powerflow_L1_t12', 'dc_powerflow_L1_t13']"
+39,True,6825216.449158362,6825216.449158362,single_layer,,
+40,True,3184775.0406921552,3184775.0406921552,single_layer,,
+41,True,5606315.332985714,5606315.332985714,single_layer,,
+42,True,5523645.659680086,5523645.659680086,single_layer,,
+43,True,5733289.436561136,5733289.436561136,single_layer,,
+44,True,3552200.923787732,3552200.923787732,single_layer,,
+45,True,3523140.8925744384,3523140.8925744384,single_layer,,
+46,True,4416882.003362189,4416882.003362189,single_layer,,
+47,True,5387802.375047753,5387802.375047753,single_layer,,
+48,True,5022203.948265298,5022203.948265298,single_layer,,
+49,True,1991582.3061958891,1991582.3061958891,single_layer,,
+50,True,5744499.0279694,5744499.0279694,single_layer,,
+51,True,4649085.758812717,4649085.758812717,single_layer,,
+52,True,3093596.180217371,3093596.180217371,single_layer,,
+53,True,3004068.5276361075,3004068.5276361075,single_layer,,
+54,True,2958462.428815921,2958462.428815921,single_layer,,
+55,True,3829622.1668763775,3829622.1668763775,single_layer,,
+56,True,3376861.1997591904,3376861.1997591904,single_layer,,
+57,True,2453967.656619207,2453967.656619207,single_layer,,
+58,True,5832536.122314774,5832536.122314774,single_layer,,
+59,True,6252256.077471399,6252256.077471399,single_layer,,
+60,True,4123973.2571037384,4123973.2571037384,single_layer,,
+61,True,3052595.206404234,3052595.206404234,single_layer,,
+62,True,2895855.9957101764,2895855.9957101764,single_layer,,
+63,True,5666297.772832584,5666297.772832584,single_layer,,
+64,True,6091200.408100505,6091200.408100505,single_layer,,
+65,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t5', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t9', 'dc_powerflow_L1_t10', 'dc_powerflow_L1_t14', 'dc_powerflow_L1_t15']"
+66,True,6177703.028060804,6177703.028060804,single_layer,,
+67,True,3602466.093426275,3602466.093426275,single_layer,,
+68,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+69,True,2541415.3529496477,2541415.3529496477,single_layer,,
+70,True,5167940.233096756,5167940.233096756,single_layer,,
+71,True,7490361.365770236,7490361.365770236,single_layer,,
+72,True,5791029.67985598,5791029.67985598,single_layer,,
+73,True,4815738.911437188,4815738.911437188,single_layer,,
+74,True,3120373.4497236353,3120373.4497236353,single_layer,,
+75,True,2681674.3803037386,2681674.3803037386,single_layer,,
+76,True,4683921.456694337,4683921.456694337,single_layer,,
+77,True,3640636.479758304,3640636.479758304,single_layer,,
+78,True,5228774.220120579,5228774.220120579,single_layer,,
+79,True,5216155.420581114,5216155.420581114,single_layer,,
+80,True,5559821.149437453,5559821.149437453,single_layer,,
+81,True,6469961.208506083,6469961.208506083,single_layer,,
+82,True,6271393.733846763,6271393.733846763,single_layer,,
+83,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+84,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+85,True,3853965.845515486,3853965.845515486,single_layer,,
+86,True,4851386.7533438485,4851386.7533438485,single_layer,,
+87,True,3552998.6690207664,3552998.6690207664,single_layer,,
+88,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+89,True,2845377.7280253805,2845377.7280253805,single_layer,,
+90,True,5661806.310306195,5661806.310306195,single_layer,,
+91,True,2997355.4064790523,2997355.4064790523,single_layer,,
+92,False,,,,infeasible,"['power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11', 'power_balance_B5_t11', 'power_balance_B6_t11', 'power_balance_B1_t12', 'power_balance_B2_t12', 'power_balance_B3_t12', 'power_balance_B4_t12']"
+93,True,2606693.796660492,2606693.796660492,single_layer,,
+94,True,2666523.5347757363,2666523.5347757363,single_layer,,
+95,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+96,True,2516072.6358302473,2516072.6358302473,single_layer,,
+97,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+98,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+99,True,4368001.890622887,4368001.890622887,single_layer,,
+100,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+101,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+102,True,4945674.613089855,4945674.613089855,single_layer,,
+103,True,3265177.3838236285,3265177.3838236285,single_layer,,
+104,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+105,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+106,True,1614625.8039768846,1614625.8039768846,single_layer,,
+107,True,2041865.4417531458,2041865.4417531458,single_layer,,
+108,True,4742609.379860063,4742609.379860063,single_layer,,
+109,True,3855287.7859311746,3855287.7859311746,single_layer,,
+110,True,1427389.7482611635,1427389.7482611635,single_layer,,
+111,True,1661778.4181752242,1661778.4181752242,single_layer,,
+112,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+113,True,3641344.0423360635,3641344.0423360635,single_layer,,
+114,True,3551514.431556016,3551514.431556016,single_layer,,
+115,True,3405105.3175624516,3405105.3175624516,single_layer,,
+116,True,4615199.688001054,4615199.688001054,single_layer,,
+117,True,5573994.498783664,5573994.498783664,single_layer,,
+118,True,3129308.851373457,3129308.851373457,single_layer,,
+119,False,,,,infeasible,"['power_balance_B1_t7', 'power_balance_B2_t7', 'power_balance_B3_t7', 'power_balance_B4_t7', 'power_balance_B5_t7', 'power_balance_B6_t7', 'power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8']"
+120,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+121,True,3874232.512853683,3874232.512853683,single_layer,,
+122,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+123,True,3743698.477601724,3743698.477601724,single_layer,,
+124,True,2430441.6119393343,2430441.6119393343,single_layer,,
+125,True,3676585.7785238787,3676585.7785238787,single_layer,,
+126,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+127,True,5836286.071161704,5836286.071161704,single_layer,,
+128,True,3717552.368849064,3717552.368849064,single_layer,,
+129,True,5942338.411337276,5942338.411337276,single_layer,,
+130,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+131,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+132,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+133,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+134,True,3044962.542537974,3044962.542537974,single_layer,,
+135,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+136,True,6067697.671359322,6067697.671359322,single_layer,,
+137,True,5420238.141952201,5420238.141952201,single_layer,,
+138,True,4505646.230396196,4505646.230396196,single_layer,,
+139,True,4588715.441908473,4588715.441908473,single_layer,,
+140,True,3583448.7169968067,3583448.7169968067,single_layer,,
+141,True,3018148.306398317,3018148.306398317,single_layer,,
+142,True,6069880.6132794395,6069880.6132794395,single_layer,,
+143,True,3432822.425775887,3432822.425775887,single_layer,,
+144,True,3030169.1011581067,3030169.1011581067,single_layer,,
+145,True,5177481.4929474965,5177481.4929474965,single_layer,,
+146,True,2865017.8171086437,2865017.8171086437,single_layer,,
+147,True,2345760.0906741396,2345760.0906741396,single_layer,,
+148,True,3775231.014989076,3775231.014989076,single_layer,,
+149,True,2669940.2409848534,2669940.2409848534,single_layer,,
+150,True,2415395.1485913196,2415395.1485913196,single_layer,,
+151,True,3462359.5731558683,3462359.5731558683,single_layer,,
+152,True,2634624.293449807,2634624.293449807,single_layer,,
+153,True,2399143.706976129,2399143.706976129,single_layer,,
+154,False,,,,infeasible,"['power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11', 'power_balance_B5_t11', 'power_balance_B6_t11', 'power_balance_B1_t12', 'power_balance_B2_t12', 'power_balance_B3_t12', 'power_balance_B4_t12']"
+155,True,4362818.428286909,4362818.428286909,single_layer,,
+156,True,2671023.18153115,2671023.18153115,single_layer,,
+157,True,3148254.7049962087,3148254.7049962087,single_layer,,
+158,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+159,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+160,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+161,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+162,False,,,,infeasible,"['power_balance_B1_t12', 'power_balance_B2_t12', 'power_balance_B3_t12', 'power_balance_B4_t12', 'power_balance_B5_t12', 'power_balance_B6_t12', 'power_balance_B1_t13', 'power_balance_B2_t13', 'power_balance_B3_t13', 'power_balance_B4_t13']"
+163,True,2715958.1387596196,2715958.1387596196,single_layer,,
+164,True,3734347.404177317,3734347.404177317,single_layer,,
+165,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+166,True,3074621.4113192544,3074621.4113192544,single_layer,,
+167,False,,,,infeasible,"['power_balance_B1_t6', 'power_balance_B2_t6', 'power_balance_B3_t6', 'power_balance_B4_t6', 'power_balance_B5_t6', 'power_balance_B6_t6', 'power_balance_B1_t7', 'power_balance_B2_t7', 'power_balance_B3_t7', 'power_balance_B4_t7']"
+168,False,,,,infeasible,"['power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11', 'power_balance_B5_t11', 'power_balance_B6_t11', 'power_balance_B1_t12', 'power_balance_B2_t12', 'power_balance_B3_t12', 'power_balance_B4_t12']"
+169,True,3460965.077617382,3460965.077617382,single_layer,,
+170,True,6269031.258203668,6269031.258203668,single_layer,,
+171,False,,,,infeasible,"['power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11', 'power_balance_B5_t11', 'power_balance_B6_t11', 'power_balance_B1_t12', 'power_balance_B2_t12', 'power_balance_B3_t12', 'power_balance_B4_t12']"
+172,True,3982703.9981629527,3982703.9981629527,single_layer,,
+173,True,5518140.762745601,5518140.762745601,single_layer,,
+174,True,2506891.157140097,2506891.157140097,single_layer,,
+175,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+176,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+177,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+178,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+179,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+180,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+181,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+182,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+183,True,3500714.609514141,3500714.609514141,single_layer,,
+184,True,4294871.510464422,4294871.510464422,single_layer,,
+185,True,4530949.851750156,4530949.851750156,single_layer,,
+186,False,,,,infeasible,"['power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11', 'power_balance_B5_t11', 'power_balance_B6_t11', 'power_balance_B1_t12', 'power_balance_B2_t12', 'power_balance_B3_t12', 'power_balance_B4_t12']"
+187,True,3042009.8992899433,3042009.8992899433,single_layer,,
+188,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+189,False,,,,infeasible,"['power_balance_B1_t7', 'power_balance_B2_t7', 'power_balance_B3_t7', 'power_balance_B4_t7', 'power_balance_B5_t7', 'power_balance_B6_t7', 'power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8']"
+190,True,3718662.6160680586,3718662.6160680586,single_layer,,
+191,True,3014463.2192507186,3014463.2192507186,single_layer,,
+192,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+193,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+194,True,3820154.9737226586,3820154.9737226586,single_layer,,
+195,False,,,,infeasible,"['power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11', 'power_balance_B5_t11', 'power_balance_B6_t11', 'power_balance_B1_t12', 'power_balance_B2_t12', 'power_balance_B3_t12', 'power_balance_B4_t12']"
+196,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+197,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+198,True,1363186.7388547221,1363186.7388547221,single_layer,,
+199,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+200,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+201,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+202,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+203,True,3482401.5910906387,3482401.5910906387,single_layer,,
+204,True,2704491.964897156,2704491.964897156,single_layer,,
+205,True,3150616.792298116,3150616.792298116,single_layer,,
+206,True,3315446.4921025215,3315446.4921025215,single_layer,,
+207,True,3631371.940579723,3631371.940579723,single_layer,,
+208,True,3306473.4130215636,3306473.4130215636,single_layer,,
+209,True,3371408.2828807193,3371408.2828807193,single_layer,,
+210,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+211,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+212,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+213,True,3594995.187913754,3594995.187913754,single_layer,,
+214,True,4661211.797679268,4661211.797679268,single_layer,,
+215,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+216,True,2260759.034129755,2260759.034129755,single_layer,,
+217,True,3104647.571241767,3104647.571241767,single_layer,,
+218,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+219,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+220,True,3315461.1603368344,3315461.1603368344,single_layer,,
+221,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+222,False,,,,infeasible,"['power_balance_B1_t12', 'power_balance_B2_t12', 'power_balance_B3_t12', 'power_balance_B4_t12', 'power_balance_B5_t12', 'power_balance_B6_t12', 'power_balance_B1_t13', 'power_balance_B2_t13', 'power_balance_B3_t13', 'power_balance_B4_t13']"
+223,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+224,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+225,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+226,True,4070806.192739871,4070806.192739871,single_layer,,
+227,True,4744971.196187532,4744971.196187532,single_layer,,
+228,False,,,,infeasible,"['power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11', 'power_balance_B5_t11', 'power_balance_B6_t11', 'power_balance_B1_t12', 'power_balance_B2_t12', 'power_balance_B3_t12', 'power_balance_B4_t12']"
+229,True,4327823.793927757,4327823.793927757,single_layer,,
+230,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+231,False,,,,infeasible,"['power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11', 'power_balance_B5_t11', 'power_balance_B6_t11', 'power_balance_B1_t12', 'power_balance_B2_t12', 'power_balance_B3_t12', 'power_balance_B4_t12']"
+232,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+233,True,3338377.7917391337,3338377.7917391337,single_layer,,
+234,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+235,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+236,True,1769270.9853502777,1769270.9853502777,single_layer,,
+237,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+238,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+239,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+240,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+241,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+242,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+243,True,4612013.246689971,4612013.246689971,single_layer,,
+244,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+245,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+246,True,4629975.850350044,4629975.850350044,single_layer,,
+247,True,6651671.764574575,6651671.764574575,single_layer,,
+248,True,6393573.04279417,6393573.04279417,single_layer,,
+249,True,5071448.114836438,5071448.114836438,single_layer,,
+250,True,7749789.915084657,7749789.915084657,single_layer,,
+251,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t12', 'power_balance_B2_t12', 'power_balance_B3_t12', 'power_balance_B4_t12']"
+252,False,,,,infeasible,"['power_balance_B1_t8', 'power_balance_B2_t8', 'power_balance_B3_t8', 'power_balance_B4_t8', 'power_balance_B5_t8', 'power_balance_B6_t8', 'power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9']"
+253,True,3923335.3791027637,3923335.3791027637,single_layer,,
+254,True,2069058.834324021,2069058.834324021,single_layer,,
+255,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+256,True,4004005.1943374677,4004005.1943374677,single_layer,,
+257,True,4343028.168869091,4343028.168869091,single_layer,,
+258,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+259,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+260,True,4090026.5615309468,4090026.5615309468,single_layer,,
+261,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+262,False,,,,infeasible,"['power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11', 'power_balance_B5_t11', 'power_balance_B6_t11', 'power_balance_B1_t12', 'power_balance_B2_t12', 'power_balance_B3_t12', 'power_balance_B4_t12']"
+263,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+264,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+265,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+266,True,3764514.6086343084,3764514.6086343084,single_layer,,
+267,True,4021386.5518780258,4021386.5518780258,single_layer,,
+268,True,4888224.063082372,4888224.063082372,single_layer,,
+269,True,4647964.880562626,4647964.880562626,single_layer,,
+270,True,1917697.9093157684,1917697.9093157684,single_layer,,
+271,True,1474148.7850770587,1474148.7850770587,single_layer,,
+272,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+273,True,2470085.881057839,2470085.881057839,single_layer,,
+274,True,2333789.667272524,2333789.667272524,single_layer,,
+275,True,3259987.0211430658,3259987.0211430658,single_layer,,
+276,True,5230302.933815103,5230302.933815103,single_layer,,
+277,True,3434094.0633928454,3434094.0633928454,single_layer,,
+278,True,4520996.977382685,4520996.977382685,single_layer,,
+279,False,,,,infeasible,"['power_balance_B1_t9', 'power_balance_B2_t9', 'power_balance_B3_t9', 'power_balance_B4_t9', 'power_balance_B5_t9', 'power_balance_B6_t9', 'power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10']"
+280,False,,,,infeasible,"['power_balance_B1_t10', 'power_balance_B2_t10', 'power_balance_B3_t10', 'power_balance_B4_t10', 'power_balance_B5_t10', 'power_balance_B6_t10', 'power_balance_B1_t11', 'power_balance_B2_t11', 'power_balance_B3_t11', 'power_balance_B4_t11']"
+281,True,3268817.2632690286,3268817.2632690286,single_layer,,
+282,True,2770767.0496651717,2770767.0496651717,single_layer,,
+283,True,5418057.5953138955,5418057.5953138955,single_layer,,
+284,True,4589396.325566229,4589396.325566229,single_layer,,
+285,True,5756389.344390576,5756389.344390576,single_layer,,
+286,True,3807619.0116879023,3807619.0116879023,single_layer,,
+287,True,3010543.561053674,3010543.561053674,single_layer,,
+288,True,7158664.646705385,7158664.646705385,single_layer,,
+289,True,5196807.437144601,5196807.437144601,single_layer,,
+290,True,2656621.110996127,2656621.110996127,single_layer,,
+291,True,5346401.814477651,5346401.814477651,single_layer,,
+292,True,7656215.568892423,7656215.568892423,single_layer,,
+293,True,3818930.3344483753,3818930.3344483753,single_layer,,
+294,True,1684468.3060018255,1684468.3060018255,single_layer,,
+295,True,6768709.918155607,6768709.918155607,single_layer,,
+296,True,5209145.63539922,5209145.63539922,single_layer,,
+297,True,5016223.750840554,5016223.750840554,single_layer,,
+298,True,4171572.537161175,4171572.537161175,single_layer,,
+299,True,4638156.102564727,4638156.102564727,single_layer,,
+300,True,4333061.718125395,4333061.718125395,single_layer,,
+301,True,4727661.222494418,4727661.222494418,single_layer,,
+302,True,4038424.75615297,4038424.75615297,single_layer,,
+303,True,5921791.851554738,5921791.851554738,single_layer,,
+304,True,8449971.396263171,8449971.396263171,single_layer,,
+305,True,6748855.090331323,6748855.090331323,single_layer,,
+306,True,6688699.808034783,6688699.808034783,single_layer,,
+307,True,6101479.143909808,6101479.143909808,single_layer,,
+308,True,5894536.402945719,5894536.402945719,single_layer,,
+309,True,7432512.665603961,7432512.665603961,single_layer,,
+310,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t5', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t9', 'dc_powerflow_L1_t13', 'dc_powerflow_L1_t14', 'dc_powerflow_L1_t15']"
+311,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t0', 'dc_powerflow_L1_t4', 'dc_powerflow_L1_t5', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t13', 'dc_powerflow_L1_t14', 'dc_powerflow_L1_t15']"
+312,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t5', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t9', 'dc_powerflow_L1_t10', 'dc_powerflow_L1_t11', 'dc_powerflow_L1_t12']"
+313,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t5', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t9', 'dc_powerflow_L1_t11', 'dc_powerflow_L1_t13', 'dc_powerflow_L1_t14', 'dc_powerflow_L1_t15', 'dc_powerflow_L1_t16']"
+314,True,8090266.235859336,8090266.235859336,single_layer,,
+315,True,7148694.836181768,7148694.836181768,single_layer,,
+316,True,3118065.8781764274,3118065.8781764274,single_layer,,
+317,True,4713353.405105402,4713353.405105402,single_layer,,
+318,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t5', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t9', 'dc_powerflow_L1_t14', 'dc_powerflow_L1_t15', 'dc_powerflow_L1_t16']"
+319,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t5', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t9', 'dc_powerflow_L1_t10', 'dc_powerflow_L1_t11', 'dc_powerflow_L1_t12']"
+320,False,,,,infeasible,"['thermal_ramp_up_G2_t16', 'hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t0', 'dc_powerflow_L1_t5', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t10', 'dc_powerflow_L1_t11']"
+321,True,5045326.171278399,5045326.171278399,single_layer,,
+322,True,3041443.42606052,3041443.42606052,single_layer,,
+323,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t9', 'dc_powerflow_L1_t14', 'dc_powerflow_L1_t15', 'dc_powerflow_L1_t16', 'dc_powerflow_L1_t17']"
+324,True,5996076.6650848435,5996076.6650848435,single_layer,,
+325,True,2814547.629706727,2814547.629706727,single_layer,,
+326,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t9', 'dc_powerflow_L1_t10', 'dc_powerflow_L1_t11', 'dc_powerflow_L1_t12', 'dc_powerflow_L1_t13', 'dc_powerflow_L1_t14']"
+327,True,3931539.0855109445,3931539.0855109445,single_layer,,
+328,True,2302065.7395778107,2302065.7395778107,single_layer,,
+329,True,462543.84507169155,462543.84507169155,single_layer,,
+330,True,4197908.641802217,4197908.641802217,single_layer,,
+331,True,5533503.801447367,5533503.801447367,single_layer,,
+332,True,3109693.3947546487,3109693.3947546487,single_layer,,
+333,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t15', 'dc_powerflow_L1_t16', 'dc_powerflow_L1_t17', 'dc_powerflow_L1_t18', 'dc_powerflow_L1_t19', 'dc_powerflow_L1_t20']"
+334,True,5935630.31907607,5935630.31907607,single_layer,,
+335,True,4964159.935372612,4964159.935372612,single_layer,,
+336,True,3870183.3507365524,3870183.3507365524,single_layer,,
+337,True,4401714.882028867,4401714.882028867,single_layer,,
+338,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t9', 'dc_powerflow_L1_t10', 'dc_powerflow_L1_t11', 'dc_powerflow_L1_t12', 'dc_powerflow_L1_t14']"
+339,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t0', 'dc_powerflow_L1_t5', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t7', 'dc_powerflow_L1_t8', 'dc_powerflow_L1_t9', 'dc_powerflow_L1_t10', 'dc_powerflow_L1_t11']"
+340,True,2741924.4894187646,2741924.4894187646,single_layer,,
+341,True,3175323.4975746023,3175323.4975746023,single_layer,,
+342,True,1250678.6084050722,1250678.6084050722,single_layer,,
+343,True,3152502.5818947786,3152502.5818947786,single_layer,,
+344,True,3661730.479006265,3661730.479006265,single_layer,,
+345,True,5298432.671093751,5298432.671093751,single_layer,,
+346,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t13', 'dc_powerflow_L2_t13', 'dc_powerflow_L3_t13', 'dc_powerflow_L4_t13', 'dc_powerflow_L5_t13', 'dc_powerflow_L6_t13', 'dc_powerflow_L7_t13', 'power_balance_B1_t6']"
+347,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'dc_powerflow_L1_t4', 'dc_powerflow_L1_t5', 'dc_powerflow_L1_t6', 'dc_powerflow_L1_t12', 'dc_powerflow_L1_t16', 'dc_powerflow_L1_t17', 'dc_powerflow_L1_t18', 'dc_powerflow_L1_t21']"
+348,False,,,,infeasible,"['hydro_daily_limit_H1', 'hydro_daily_limit_H2', 'power_balance_B1_t1', 'power_balance_B2_t1', 'power_balance_B3_t1', 'power_balance_B4_t1', 'power_balance_B5_t1', 'power_balance_B6_t1', 'power_balance_B1_t3', 'power_balance_B2_t3']"
+349,True,6048307.30016539,6048307.30016539,single_layer,,
+350,True,3106047.0720781386,3106047.0720781386,single_layer,,
+351,True,3892125.613874125,3892125.613874125,single_layer,,
+352,True,6589698.78961323,6589698.78961323,single_layer,,
+353,True,2139071.9350062655,2139071.9350062655,single_layer,,
+354,True,2578290.440190772,2578290.440190772,single_layer,,
+355,True,4071976.4953484037,4071976.4953484037,single_layer,,
+356,True,2417302.1616340918,2417302.1616340918,single_layer,,
+357,True,1703387.971539326,1703387.971539326,single_layer,,
+358,True,3382953.0167097393,3382953.0167097393,single_layer,,
+359,True,6452694.691397411,6452694.691397411,single_layer,,
+360,True,6308762.1912624845,6308762.1912624845,single_layer,,
+361,True,7668827.011470789,7668827.011470789,single_layer,,
+362,True,7922266.75253373,7922266.75253373,single_layer,,
+363,True,6487229.011529524,6487229.011529524,single_layer,,
+364,True,6782952.00445334,6782952.00445334,single_layer,,
+365,True,5351414.355306431,5351414.355306431,single_layer,,

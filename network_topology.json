@@ -1,0 +1,225 @@
+{
+  "metadata": {
+    "description": "电网拓扑结构 - 标准图数据格式",
+    "generated_at": "2025-11-01T00:00:00",
+    "source": "基于PSP_Input.xlsx提取并标准化",
+    "note": "使用节点-边结构,支持DC潮流计算"
+  },
+  "nodes": {
+    "B1": {
+      "node_id": "B1",
+      "node_type": "generation",
+      "description": "发电节点1",
+      "generators": ["G1"],
+      "base_voltage_kv": 220,
+      "x_coord": 0.0,
+      "y_coord": 0.0
+    },
+    "B2": {
+      "node_id": "B2",
+      "node_type": "transmission",
+      "description": "输电节点2",
+      "generators": [],
+      "base_voltage_kv": 220,
+      "x_coord": 1.0,
+      "y_coord": 1.0
+    },
+    "B3": {
+      "node_id": "B3",
+      "node_type": "mixed",
+      "description": "混合节点3 (负荷+可再生)",
+      "generators": ["H1"],
+      "load_connected": true,
+      "renewable_connected": true,
+      "base_voltage_kv": 220,
+      "x_coord": 2.0,
+      "y_coord": 1.0
+    },
+    "B4": {
+      "node_id": "B4",
+      "node_type": "generation",
+      "description": "发电节点4",
+      "generators": ["G2"],
+      "base_voltage_kv": 220,
+      "x_coord": 1.0,
+      "y_coord": -1.0
+    },
+    "B5": {
+      "node_id": "B5",
+      "node_type": "generation",
+      "description": "发电节点5",
+      "generators": ["G3", "G4"],
+      "base_voltage_kv": 220,
+      "x_coord": 2.0,
+      "y_coord": -1.0
+    },
+    "B6": {
+      "node_id": "B6",
+      "node_type": "mixed",
+      "description": "混合节点6 (负荷+可再生+水电)",
+      "generators": ["H2"],
+      "load_connected": true,
+      "renewable_connected": true,
+      "base_voltage_kv": 220,
+      "x_coord": 3.0,
+      "y_coord": 0.0
+    }
+  },
+  "edges": [
+    {
+      "line_id": "L1",
+      "from_node": "B1",
+      "to_node": "B4",
+      "reactance_pu": 0.086,
+      "capacity_mw": 6000.0,
+      "resistance_pu": 0.0,
+      "susceptance_pu": 11.627906976744185,
+      "length_km": 100.0,
+      "status": "active"
+    },
+    {
+      "line_id": "L2",
+      "from_node": "B1",
+      "to_node": "B2",
+      "reactance_pu": 0.05666666666666667,
+      "capacity_mw": 6000.0,
+      "resistance_pu": 0.0,
+      "susceptance_pu": 17.647058823529413,
+      "length_km": 80.0,
+      "status": "active"
+    },
+    {
+      "line_id": "L3",
+      "from_node": "B2",
+      "to_node": "B3",
+      "reactance_pu": 0.01233333333333333,
+      "capacity_mw": 6000.0,
+      "resistance_pu": 0.0,
+      "susceptance_pu": 81.08108108108108,
+      "length_km": 50.0,
+      "status": "active"
+    },
+    {
+      "line_id": "L4",
+      "from_node": "B2",
+      "to_node": "B4",
+      "reactance_pu": 0.06566666666666666,
+      "capacity_mw": 1320.0,
+      "resistance_pu": 0.0,
+      "susceptance_pu": 15.228426395939087,
+      "length_km": 90.0,
+      "status": "active",
+      "note": "瓶颈线路 - 容量仅1320 MW"
+    },
+    {
+      "line_id": "L5",
+      "from_node": "B3",
+      "to_node": "B6",
+      "reactance_pu": 0.006,
+      "capacity_mw": 6000.0,
+      "resistance_pu": 0.0,
+      "susceptance_pu": 166.66666666666666,
+      "length_km": 30.0,
+      "status": "active"
+    },
+    {
+      "line_id": "L6",
+      "from_node": "B5",
+      "to_node": "B6",
+      "reactance_pu": 0.04666666666666667,
+      "capacity_mw": 6000.0,
+      "resistance_pu": 0.0,
+      "susceptance_pu": 21.428571428571427,
+      "length_km": 70.0,
+      "status": "active"
+    },
+    {
+      "line_id": "L7",
+      "from_node": "B4",
+      "to_node": "B5",
+      "reactance_pu": 0.01233333333333333,
+      "capacity_mw": 6000.0,
+      "resistance_pu": 0.0,
+      "susceptance_pu": 81.08108108108108,
+      "length_km": 50.0,
+      "status": "active"
+    }
+  ],
+  "network_parameters": {
+    "base_power_mva": 1000.0,
+    "base_voltage_kv": 220.0,
+    "frequency_hz": 50.0,
+    "reference_node": "B1",
+    "topology_type": "meshed"
+  },
+  "renewable_integration": {
+    "B3": {
+      "pv_capacity_mw": 5000.0,
+      "wind_capacity_mw": 4000.0,
+      "min_utilization_ratio": 0.9,
+      "curtailment_cost": 0.0
+    },
+    "B6": {
+      "pv_capacity_mw": 5000.0,
+      "wind_capacity_mw": 4000.0,
+      "min_utilization_ratio": 0.9,
+      "curtailment_cost": 0.0
+    }
+  },
+  "candidate_psh_sites": {
+    "B1": {
+      "site_id": "PSH_B1",
+      "max_power_capacity_mw": 3000.0,
+      "max_energy_capacity_mwh": 12000.0,
+      "charge_efficiency": 0.85,
+      "discharge_efficiency": 0.9,
+      "power_investment_cost_yuan_per_kw": 5000.0,
+      "energy_investment_cost_yuan_per_kwh": 2000.0
+    },
+    "B2": {
+      "site_id": "PSH_B2",
+      "max_power_capacity_mw": 3000.0,
+      "max_energy_capacity_mwh": 12000.0,
+      "charge_efficiency": 0.85,
+      "discharge_efficiency": 0.9,
+      "power_investment_cost_yuan_per_kw": 5000.0,
+      "energy_investment_cost_yuan_per_kwh": 2000.0
+    },
+    "B3": {
+      "site_id": "PSH_B3",
+      "max_power_capacity_mw": 3000.0,
+      "max_energy_capacity_mwh": 12000.0,
+      "charge_efficiency": 0.85,
+      "discharge_efficiency": 0.9,
+      "power_investment_cost_yuan_per_kw": 5000.0,
+      "energy_investment_cost_yuan_per_kwh": 2000.0
+    },
+    "B4": {
+      "site_id": "PSH_B4",
+      "max_power_capacity_mw": 3000.0,
+      "max_energy_capacity_mwh": 12000.0,
+      "charge_efficiency": 0.85,
+      "discharge_efficiency": 0.9,
+      "power_investment_cost_yuan_per_kw": 5000.0,
+      "energy_investment_cost_yuan_per_kwh": 2000.0
+    },
+    "B5": {
+      "site_id": "PSH_B5",
+      "max_power_capacity_mw": 3000.0,
+      "max_energy_capacity_mwh": 12000.0,
+      "charge_efficiency": 0.85,
+      "discharge_efficiency": 0.9,
+      "power_investment_cost_yuan_per_kw": 5000.0,
+      "energy_investment_cost_yuan_per_kwh": 2000.0
+    },
+    "B6": {
+      "site_id": "PSH_B6",
+      "max_power_capacity_mw": 3000.0,
+      "max_energy_capacity_mwh": 12000.0,
+      "charge_efficiency": 0.85,
+      "discharge_efficiency": 0.9,
+      "power_investment_cost_yuan_per_kw": 5000.0,
+      "energy_investment_cost_yuan_per_kwh": 2000.0
+    }
+  }
+}

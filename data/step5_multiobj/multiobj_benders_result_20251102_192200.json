@@ -1,0 +1,65 @@
+{
+  "timestamp": "20251102_192200",
+  "converged": false,
+  "iterations": 50,
+  "gap_percent": Infinity,
+  "total_cost_yuan_per_year": -292.0,
+  "investment_cost_yuan_per_year": 0.0,
+  "operation_cost_yuan_per_year": -292.0,
+  "psh_configuration": {
+    "PSH_B1": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B2": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B3": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B4": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B5": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B6": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    }
+  },
+  "weighted_average_objectives": {
+    "economic_yuan_per_day": 0.0,
+    "curtailment_ratio": 0.0,
+    "support_score": 0.5555782366414728,
+    "security_ratio": 0.0
+  },
+  "typical_day_results": [
+    {
+      "day_index": 0,
+      "weight": 1.0,
+      "objectives": {
+        "economic": 0.0,
+        "economic_normalized": -1.0,
+        "curtailment_ratio": 0.0,
+        "curtailment_normalized": -1.0,
+        "support_score": 0.5555782366414728,
+        "support_normalized": 1.0,
+        "security_ratio": 0.0,
+        "security_normalized": -1.0
+      },
+      "load_shedding_mwh": 65717.97193839525,
+      "curtailment_mwh": 0.0
+    }
+  ]
+}

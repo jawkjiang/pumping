@@ -1,0 +1,85 @@
+{
+  "timestamp": "20251101_160406",
+  "converged": true,
+  "iterations": 5,
+  "gap_percent": 0.0,
+  "total_cost_yuan_per_year": 1404125106.7659693,
+  "investment_cost_yuan_per_year": 71999999.99999999,
+  "operation_cost_yuan_per_year": 1332125106.7659693,
+  "psh_configuration": {
+    "PSH_B1": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B2": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B3": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B4": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B5": {
+      "installed": false,
+      "power_capacity_mw": 0.0,
+      "energy_capacity_mwh": 0.0
+    },
+    "PSH_B6": {
+      "installed": true,
+      "power_capacity_mw": 1500.0,
+      "energy_capacity_mwh": 6000.0
+    }
+  },
+  "typical_day_results": [
+    {
+      "day_index": 0,
+      "weight": 0.3068493150684931,
+      "operation_cost_yuan_per_day": 5721938.233083608,
+      "load_shedding_mwh": 0.0,
+      "curtailment_mwh": 0.0
+    },
+    {
+      "day_index": 1,
+      "weight": 0.1753424657534246,
+      "operation_cost_yuan_per_day": 2661253.630870329,
+      "load_shedding_mwh": 0.0,
+      "curtailment_mwh": 0.0
+    },
+    {
+      "day_index": 2,
+      "weight": 0.1753424657534246,
+      "operation_cost_yuan_per_day": 3424136.089584677,
+      "load_shedding_mwh": 0.0,
+      "curtailment_mwh": 0.0
+    },
+    {
+      "day_index": 3,
+      "weight": 0.1287671232876712,
+      "operation_cost_yuan_per_day": 2466068.4917425876,
+      "load_shedding_mwh": 0.0,
+      "curtailment_mwh": 5235.482457428794
+    },
+    {
+      "day_index": 4,
+      "weight": 0.147945205479452,
+      "operation_cost_yuan_per_day": 2685491.705974815,
+      "load_shedding_mwh": 0.0,
+      "curtailment_mwh": 68.22066560348094
+    },
+    {
+      "day_index": 5,
+      "weight": 0.0657534246575342,
+      "operation_cost_yuan_per_day": 1703387.9715393148,
+      "load_shedding_mwh": 0.0,
+      "curtailment_mwh": 0.0
+    }
+  ]
+}

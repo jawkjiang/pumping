@@ -42,6 +42,9 @@ MATPLOTLIB_STYLE = PROJECT_ROOT / "matplotlib_styles" / "sci_large_12px.mplstyle
 DEFAULT_PREFERENCE = -700
 RANDOM_STATE = 0
 
+# 极端日识别参数
+NUM_EXTREME_DAYS = 2  # 要识别的极端日数量（最高峰、最低谷等）
+
 
 # --- 数据结构定义 ------------------------------------------------------------------
 
@@ -117,6 +120,138 @@ def _run_affinity_propagation(samples_std: np.ndarray) -> Tuple[np.ndarray, np.n
 	if noise:
 		print(f"噪声样本数量：{noise}")
 	return cluster_labels, centers, center_indices
+
+
+def _identify_extreme_days(samples: List[DailySample]) -> List[int]:
+	"""
+	识别极端日样本索引。
+	
+	识别策略：
+	1. 最高峰荷日（max load）
+	2. 最低负荷日（min load）
+	3. 最高可再生能源出力日（max pv + wind）
+	4. 最低可再生能源出力日（min pv + wind）
+	
+	返回：
+		极端日样本索引列表
+	"""
+	n = len(samples)
+	metrics = []
+	
+	for i, sample in enumerate(samples):
+		load = sample.profile_matrix[:, 0]
+		pv = sample.profile_matrix[:, 1]
+		wind = sample.profile_matrix[:, 2]
+		
+		metrics.append({
+			'index': i,
+			'day_index': sample.day_index,
+			'peak_load': load.max(),
+			'min_load': load.min(),
+			'total_renewable': (pv + wind).sum(),
+			'peak_renewable': (pv + wind).max(),
+		})
+	
+	df_metrics = pd.DataFrame(metrics)
+	
+	extreme_indices = set()
+	
+	# 1. 最高峰荷日
+	idx_max_peak = df_metrics['peak_load'].idxmax()
+	extreme_indices.add(df_metrics.loc[idx_max_peak, 'index'])
+	print(f"极端日 1：最高峰荷日 - Day {df_metrics.loc[idx_max_peak, 'day_index']} "
+	      f"(峰荷 {df_metrics.loc[idx_max_peak, 'peak_load']:.0f} MW)")
+	
+	# 2. 最低负荷日
+	idx_min_load = df_metrics['min_load'].idxmin()
+	extreme_indices.add(df_metrics.loc[idx_min_load, 'index'])
+	print(f"极端日 2：最低负荷日 - Day {df_metrics.loc[idx_min_load, 'day_index']} "
+	      f"(最低负荷 {df_metrics.loc[idx_min_load, 'min_load']:.0f} MW)")
+	
+	# 3. 最高可再生能源总量日
+	idx_max_renewable = df_metrics['total_renewable'].idxmax()
+	if df_metrics.loc[idx_max_renewable, 'index'] not in extreme_indices:
+		extreme_indices.add(df_metrics.loc[idx_max_renewable, 'index'])
+		print(f"极端日 3：最高可再生能源日 - Day {df_metrics.loc[idx_max_renewable, 'day_index']} "
+		      f"(总量 {df_metrics.loc[idx_max_renewable, 'total_renewable']:.0f} MWh)")
+	
+	# 4. 最低可再生能源总量日
+	idx_min_renewable = df_metrics['total_renewable'].idxmin()
+	if df_metrics.loc[idx_min_renewable, 'index'] not in extreme_indices:
+		extreme_indices.add(df_metrics.loc[idx_min_renewable, 'index'])
+		print(f"极端日 4：最低可再生能源日 - Day {df_metrics.loc[idx_min_renewable, 'day_index']} "
+		      f"(总量 {df_metrics.loc[idx_min_renewable, 'total_renewable']:.0f} MWh)")
+	
+	return sorted(extreme_indices)
+
+
+def _cluster_with_extreme_days(
+	samples: List[DailySample],
+	samples_std: np.ndarray,
+) -> Tuple[np.ndarray, List[int]]:
+	"""
+	分层聚类：先识别极端日作为强制中心，再对剩余样本聚类。
+	
+	返回：
+		cluster_labels: 每个样本的簇标签
+		center_indices: 所有簇中心的样本索引
+	"""
+	print("\n" + "=" * 60)
+	print("Step 2.1: 识别极端日")
+	print("=" * 60)
+	
+	extreme_indices = _identify_extreme_days(samples)
+	n_extreme = len(extreme_indices)
+	print(f"\n共识别 {n_extreme} 个极端日，它们将被强制作为簇中心")
+	
+	# 初始化标签：-1 表示未分配
+	n_samples = len(samples)
+	cluster_labels = np.full(n_samples, -1, dtype=int)
+	
+	# 极端日各自成为一个簇
+	for cluster_id, extreme_idx in enumerate(extreme_indices):
+		cluster_labels[extreme_idx] = cluster_id
+	
+	print("\n" + "=" * 60)
+	print("Step 2.2: 对剩余样本进行 Affinity Propagation 聚类")
+	print("=" * 60)
+	
+	# 找出非极端日样本
+	all_indices = set(range(n_samples))
+	extreme_set = set(extreme_indices)
+	remaining_indices = sorted(all_indices - extreme_set)
+	
+	if len(remaining_indices) > 0:
+		remaining_std = samples_std[remaining_indices]
+		
+		# 对剩余样本聚类
+		model = AffinityPropagation(preference=DEFAULT_PREFERENCE, random_state=RANDOM_STATE)
+		remaining_labels = model.fit_predict(remaining_std)
+		remaining_center_indices_local = model.cluster_centers_indices_
+		
+		# 将剩余样本的簇标签偏移，避免与极端日簇标签冲突
+		remaining_labels_offset = remaining_labels + n_extreme
+		
+		# 更新标签
+		for i, original_idx in enumerate(remaining_indices):
+			cluster_labels[original_idx] = remaining_labels_offset[i]
+		
+		# 获取剩余样本中的簇中心（全局索引）
+		remaining_center_indices_global = [
+			remaining_indices[local_idx] for local_idx in remaining_center_indices_local
+		]
+		
+		print(f"剩余 {len(remaining_indices)} 个样本聚类完成")
+		print(f"生成 {len(remaining_center_indices_local)} 个新簇")
+		
+		# 合并所有中心索引
+		all_center_indices = extreme_indices + remaining_center_indices_global
+	else:
+		all_center_indices = extreme_indices
+	
+	print(f"\n总簇数：{len(all_center_indices)} (极端日 {n_extreme} + 常规簇 {len(all_center_indices) - n_extreme})")
+	
+	return cluster_labels, all_center_indices
 
 
 def _create_output_directory() -> Path:
@@ -365,18 +500,20 @@ def _plot_cluster_overview(
 def main() -> None:
 	print("=" * 60)
 	print("典型日聚类分析 (Step 2)")
-	print("使用 Affinity Propagation + Step1 规范化数据")
+	print("使用 Affinity Propagation + 极端日强制识别")
 	print("=" * 60)
 
 	df = _load_preprocessed_timeseries()
 	samples = _group_daily_samples(df)
 	samples_std, _ = _standardize_samples(samples)
-	labels, _, center_indices = _run_affinity_propagation(samples_std)
+	
+	# 使用新的分层聚类方法（极端日 + AP）
+	labels, center_indices = _cluster_with_extreme_days(samples, samples_std)
 
 	output_dir = _create_output_directory()
-	print(f"输出目录：{output_dir}")
+	print(f"\n输出目录：{output_dir}")
 
-	summary = _build_cluster_summary(samples, labels, center_indices)
+	summary = _build_cluster_summary(samples, labels, np.array(center_indices))
 	profiles, summary = _build_cluster_profiles(samples, labels, summary)
 
 	_save_core_outputs(samples, labels, summary, profiles, output_dir)
@@ -388,6 +525,8 @@ def main() -> None:
 	print(f"  - {output_dir / 'cluster_summary.csv'}")
 	print(f"  - {output_dir / 'cluster_profiles.csv'}")
 	print(f"  - 可视化图：{output_dir / 'cluster_visualization.png'}")
+	print("\n注意：前几个簇（cluster_label 0, 1, ...）为识别的极端日，")
+	print("      它们被强制作为簇中心以确保极端工况被典型日覆盖。")
 	print("可在下一步的调度或投资分析中引用上述典型日曲线。")
 
 
