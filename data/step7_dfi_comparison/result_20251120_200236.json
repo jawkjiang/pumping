@@ -1,0 +1,45 @@
+{
+  "timestamp": "20251120_200236",
+  "convergence": {
+    "converged": true,
+    "iterations": 1,
+    "gap": 2.281320119133744e-16
+  },
+  "cost": {
+    "total_annual": 1070172585391.9368,
+    "investment": 0.0,
+    "operation": 1070172585391.9368
+  },
+  "psh_configuration": {
+    "PSH_C1": {
+      "installed": false,
+      "energy_capacity_mwh": 0.0,
+      "power_capacity_mw": 0.0,
+      "type": "FixedSpeed"
+    },
+    "PSH_C2": {
+      "installed": false,
+      "energy_capacity_mwh": 0.0,
+      "power_capacity_mw": 0.0,
+      "type": "FixedSpeed"
+    },
+    "PSH_C3": {
+      "installed": false,
+      "energy_capacity_mwh": 0.0,
+      "power_capacity_mw": 0.0,
+      "type": "FixedSpeed"
+    },
+    "PSH_C4": {
+      "installed": false,
+      "energy_capacity_mwh": 0.0,
+      "power_capacity_mw": 0.0,
+      "type": "FixedSpeed"
+    },
+    "PSH_C5": {
+      "installed": false,
+      "energy_capacity_mwh": 0.0,
+      "power_capacity_mw": 0.0,
+      "type": "FixedSpeed"
+    }
+  }
+}

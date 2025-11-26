@@ -1,0 +1,11 @@
+{
+  "feasible": true,
+  "converged": true,
+  "iterations": 2,
+  "gap": 1.2181582453222258e-16,
+  "investment_cost": 0,
+  "operation_cost": 31315285023.71168,
+  "objective": 31315285023.71168,
+  "iteration": 1,
+  "psh_capacity": {}
+}

@@ -77,13 +77,20 @@ class Step5Painter:
         # 5. Benders收敛曲线（如果有迭代历史数据）
         if 'iteration_history' in self.data:
             self.plot_convergence_curve()
+        else:
+            print("[5/8] 跳过Benders收敛曲线（无迭代历史数据）")
         
         # 6. PSH选址定容过程（如果有历史数据）
         if 'capacity_evolution' in self.data:
             self.plot_capacity_evolution()
+        else:
+            print("[6/8] 跳过PSH容量演化（无容量演化数据）")
         
         # 7. 各典型日的24小时时序图
         self.plot_typical_day_dispatch()
+        
+        # 8. 各典型日的节点相角图（潮流验证）
+        self.plot_voltage_angles()
         
         print("\n" + "="*80)
         print("所有图表生成完成！")
@@ -284,16 +291,22 @@ class Step5Painter:
         history = self.data['iteration_history']
         iterations = [h['iteration'] for h in history]
         lower_bounds = [h['lower_bound'] for h in history]
-        upper_bounds = [h['upper_bound'] for h in history]
-        gaps = [h['gap_percent'] for h in history]
+        upper_bounds = [h['upper_bound'] if h['upper_bound'] is not None else float('inf') for h in history]
+        gaps = [h['gap'] * 100 if h['gap'] is not None else None for h in history]
         
         fig, ax = plt.subplots()
         
-        # 上下界收敛
+        # 上下界收敛（过滤掉inf值）
         ax.plot(iterations, [lb/1e8 for lb in lower_bounds], 
                 marker='o', label='下界 (Lower Bound)', linewidth=2, color='#3498db', markersize=6)
-        ax.plot(iterations, [ub/1e8 for ub in upper_bounds], 
-                marker='s', label='上界 (Upper Bound)', linewidth=2, color='#e74c3c', markersize=6)
+        
+        # 过滤掉inf的上界
+        finite_ub_indices = [i for i, ub in enumerate(upper_bounds) if ub < float('inf')]
+        if finite_ub_indices:
+            finite_iterations = [iterations[i] for i in finite_ub_indices]
+            finite_upper_bounds = [upper_bounds[i]/1e8 for i in finite_ub_indices]
+            ax.plot(finite_iterations, finite_upper_bounds, 
+                    marker='s', label='上界 (Upper Bound)', linewidth=2, color='#e74c3c', markersize=6)
         ax.set_xlabel('迭代次数', fontsize=12)
         ax.set_ylabel('目标值 (亿元/年)', fontsize=12)
         ax.set_title('Benders分解收敛过程', fontsize=14, fontweight='bold')
@@ -346,7 +359,7 @@ class Step5Painter:
     
     def plot_typical_day_dispatch(self):
         """绘制各典型日的24小时发电调度时序图"""
-        print(f"[7/7] 绘制典型日时序调度图...")
+        print(f"[7/8] 绘制典型日时序调度图...")
         
         # 为每个典型日生成一张图
         for day_result in self.data['typical_day_results']:
@@ -375,22 +388,33 @@ class Step5Painter:
                 for unit_id, gen in hourly['thermal_generation'].items():
                     thermal_gen += np.array(gen)
             
-            # 3. 可再生能源实际出力（B3 + B6，包含光伏+风电）
-            renewable_b3 = np.array(hourly.get('renewable_actual', {}).get('B3', [0]*24))
-            renewable_b6 = np.array(hourly.get('renewable_actual', {}).get('B6', [0]*24))
-            renewable_gen = renewable_b3 + renewable_b6
+            # 3. 外受电（Bus 11, 81, 86）和其他新能源
+            external_power = np.zeros(24)  # 外受电
+            renewable_gen = np.zeros(24)   # 其他新能源
             
-            # 4. PSH放电（汇总）
+            for bus_id, actual in hourly.get('renewable_actual', {}).items():
+                bus_num = int(bus_id[1:])  # 提取节点号
+                if bus_num in [11, 81, 86]:
+                    # 外受电节点
+                    external_power += np.array(actual)
+                else:
+                    # 其他新能源节点
+                    renewable_gen += np.array(actual)
+            
+            # PSH放电（汇总）
             psh_discharge = np.zeros(24)
             if 'psh_discharge' in hourly:
                 for psh_id, discharge in hourly['psh_discharge'].items():
                     psh_discharge += np.array(discharge)
             
-            # 5. PSH充电（汇总，作为负出力）
+            # PSH充电（汇总，作为负出力）
             psh_charge = np.zeros(24)
             if 'psh_charge' in hourly:
                 for psh_id, charge in hourly['psh_charge'].items():
                     psh_charge += np.array(charge)
+            
+            # 计算PSH净注入功率（放电-充电，可以为负表示净充电）
+            psh_net_injection = psh_discharge - psh_charge
             
             # 6. 总负荷（B3 + B6）
             total_load = np.zeros(24)
@@ -404,10 +428,11 @@ class Step5Painter:
                 for bus_id, shed in hourly['load_shed'].items():
                     load_shed += np.array(shed)
             
-            # 8. 弃电（B3 + B6）
-            curtailment_b3 = np.array(hourly.get('renewable_curtail', {}).get('B3', [0]*24))
-            curtailment_b6 = np.array(hourly.get('renewable_curtail', {}).get('B6', [0]*24))
-            curtailment = curtailment_b3 + curtailment_b6
+            # 8. 弃电（汇总所有节点）
+            curtailment = np.zeros(24)
+            if 'renewable_curtail' in hourly:
+                for bus_id, curtail in hourly['renewable_curtail'].items():
+                    curtailment += np.array(curtail)
             
             # 绘制堆叠柱状图
             width = 0.8
@@ -423,18 +448,29 @@ class Step5Painter:
                   color='#95a5a6', alpha=0.9, edgecolor='white', linewidth=0.5)
             bottom += thermal_gen
             
-            # 第三层：可再生能源（光伏+风电）
-            ax.bar(hours, renewable_gen, width=width, bottom=bottom, label='可再生能源',
-                  color='#2ecc71', alpha=0.9, edgecolor='white', linewidth=0.5)
-            bottom += renewable_gen
+            # 第三层：外受电
+            if external_power.sum() > 0:
+                ax.bar(hours, external_power, width=width, bottom=bottom, label='外受电',
+                      color='#e67e22', alpha=0.9, edgecolor='white', linewidth=0.5)
+                bottom += external_power
             
-            # 第四层：PSH放电
-            if psh_discharge.sum() > 0:
-                ax.bar(hours, psh_discharge, width=width, bottom=bottom, label='储能放电',
+            # 第四层：其他新能源
+            if renewable_gen.sum() > 0:
+                ax.bar(hours, renewable_gen, width=width, bottom=bottom, label='新能源',
+                      color='#2ecc71', alpha=0.9, edgecolor='white', linewidth=0.5)
+                bottom += renewable_gen
+            
+            # 第五层：PSH净注入（放电为正，充电为负）
+            # 分离正值（放电）和负值（充电）
+            psh_gen_pos = np.maximum(psh_net_injection, 0)  # 放电部分
+            psh_load_neg = np.minimum(psh_net_injection, 0)  # 充电部分（负值）
+            
+            if np.sum(psh_gen_pos) > 0:
+                ax.bar(hours, psh_gen_pos, width=width, bottom=bottom, label='储能放电',
                       color='#9b59b6', alpha=0.9, edgecolor='white', linewidth=0.5)
-                bottom += psh_discharge
+                bottom += psh_gen_pos
             
-            # 第五层：切负荷（作为"虚拟发电"堆叠在发电上方）
+            # 第六层：切负荷（作为"虚拟发电"堆叠在发电上方）
             if load_shed.sum() > 0:
                 ax.bar(hours, load_shed, width=width, bottom=bottom, label='切负荷',
                       color='#c0392b', alpha=0.9, edgecolor='white', linewidth=0.5,
@@ -442,14 +478,14 @@ class Step5Painter:
                 bottom += load_shed
             
             # PSH充电（向下堆叠，负出力）
-            if psh_charge.sum() > 0:
-                ax.bar(hours, -psh_charge, width=width, label='储能充电',
-                      color='#e67e22', alpha=0.9, edgecolor='white', linewidth=0.5)
+            if np.sum(np.abs(psh_load_neg)) > 0:
+                ax.bar(hours, psh_load_neg, width=width, label='储能充电',
+                      color='#f1c40f', alpha=0.9, edgecolor='white', linewidth=0.5)
             
-            # 叠加弃电（在发电+切负荷堆叠上方，用半透明显示）
+            # 弃电（在发电+切负荷堆叠上方，用半透明显示）
             if curtailment.sum() > 0:
                 ax.bar(hours, curtailment, width=width, bottom=bottom, label='弃电',
-                      color='#f39c12', alpha=0.5, edgecolor='orange', linewidth=1, 
+                      color='#e74c3c', alpha=0.5, edgecolor='#c0392b', linewidth=1.5, 
                       linestyle='--', hatch='//')
             
             # 负荷曲线（叠在最上层）
@@ -468,10 +504,17 @@ class Step5Painter:
             ax.set_xlim(-0.5, 23.5)
             
             # 添加统计信息
-            total_gen = hydro_gen.sum() + thermal_gen.sum() + renewable_gen.sum() + psh_discharge.sum() - psh_charge.sum()
+            total_gen = hydro_gen.sum() + thermal_gen.sum() + external_power.sum() + renewable_gen.sum() + psh_discharge.sum() - psh_charge.sum()
             total_demand = total_load.sum()
             info_text = (
                 f"日总发电: {total_gen:.0f} MWh\n"
+                f"  水电: {hydro_gen.sum():.0f} MWh\n"
+                f"  火电: {thermal_gen.sum():.0f} MWh\n"
+                f"  外受电: {external_power.sum():.0f} MWh\n"
+                f"储能调度:\n"
+                f"  放电: {psh_discharge.sum():.0f} MWh\n"
+                f"  充电: {psh_charge.sum():.0f} MWh\n"
+                f"  净注入: {psh_net_injection.sum():.0f} MWh\n"
                 f"日总负荷: {total_demand:.0f} MWh\n"
                 f"切负荷: {load_shed.sum():.0f} MWh ({load_shed.sum()/total_demand*100:.1f}%)\n"
                 f"弃电: {curtailment.sum():.0f} MWh"
@@ -482,6 +525,98 @@ class Step5Painter:
             
             plt.tight_layout()
             output_file = self.output_dir / f"07_day{day_idx}_dispatch.png"
+            plt.savefig(output_file, dpi=300, bbox_inches='tight')
+            plt.close()
+            print(f"  ✓ 保存: {output_file.name}")
+    
+    def plot_voltage_angles(self):
+        """绘制各典型日的节点相角图（潮流验证可视化）"""
+        print(f"[8/8] 绘制节点相角图（潮流验证）...")
+        
+        # 为每个典型日生成一张图
+        for day_result in self.data['typical_day_results']:
+            day_idx = day_result['day_index']
+            weight = day_result['weight']
+            hourly = day_result.get('hourly_dispatch', {})
+            
+            if 'voltage_angles' not in hourly:
+                print(f"  [INFO] 典型日{day_idx}缺少相角数据，跳过")
+                continue
+            
+            voltage_angles = hourly['voltage_angles']
+            
+            # 获取所有节点并排序
+            bus_ids = sorted(voltage_angles.keys(), key=lambda x: int(x[1:]))  # 按节点编号排序
+            bus_numbers = [int(bid[1:]) for bid in bus_ids]  # 提取节点编号数字
+            num_buses = len(bus_ids)
+            
+            # 选择6个代表性时刻：0, 4, 8, 12, 16, 20
+            time_snapshots = [0, 4, 8, 12, 16, 20]
+            
+            # 创建子图：6行1列，宽度较大以容纳所有节点
+            fig, axes = plt.subplots(6, 1, figsize=(18, 24))
+            
+            for idx, hour in enumerate(time_snapshots):
+                ax = axes[idx]
+                
+                # 提取该时刻所有节点的相角
+                angles = [voltage_angles[bus_id][hour] for bus_id in bus_ids]
+                
+                # 转换为度数（从弧度）
+                angles_deg = [a * 180 / np.pi for a in angles]
+                
+                # 绘制散点连线图
+                ax.plot(bus_numbers, angles_deg, marker='o', markersize=3, 
+                       color='#3498db', linewidth=1.2, alpha=0.8, 
+                       markerfacecolor='#3498db', markeredgecolor='#2980b9', markeredgewidth=0.5)
+                
+                # 添加零度参考线（虚线）
+                ax.axhline(y=0, color='red', linestyle='--', linewidth=1.8, 
+                          alpha=0.7, label='基准 (0°)', zorder=5)
+                
+                # 设置坐标轴标签
+                ax.set_xlabel('节点编号', fontsize=11, fontweight='bold')
+                ax.set_ylabel('相角 (度)', fontsize=11, fontweight='bold')
+                ax.set_title(f'{hour}:00 时刻节点相角分布', fontsize=12, fontweight='bold')
+                
+                # 设置x轴刻度（节点太多时适当稀疏显示）
+                if num_buses > 30:
+                    # 每隔5个节点显示一个刻度
+                    tick_interval = max(5, num_buses // 20)
+                    tick_positions = list(range(min(bus_numbers), max(bus_numbers) + 1, tick_interval))
+                    ax.set_xticks(tick_positions)
+                    ax.set_xticklabels(tick_positions, fontsize=9)
+                else:
+                    ax.set_xticks(bus_numbers)
+                    ax.set_xticklabels(bus_numbers, fontsize=9, rotation=45)
+                
+                # 设置x轴范围
+                ax.set_xlim(min(bus_numbers) - 2, max(bus_numbers) + 2)
+                
+                # 网格线
+                ax.grid(True, alpha=0.3, linestyle='--', linewidth=0.8)
+                ax.legend(loc='best', fontsize=10)
+                
+                # 添加统计信息
+                max_angle = max(angles_deg)
+                min_angle = min(angles_deg)
+                range_angle = max_angle - min_angle
+                
+                info_text = (
+                    f"最大: {max_angle:.2f}°\n"
+                    f"最小: {min_angle:.2f}°\n"
+                    f"范围: {range_angle:.2f}°"
+                )
+                ax.text(0.98, 0.98, info_text, transform=ax.transAxes,
+                       fontsize=9, verticalalignment='top', horizontalalignment='right',
+                       bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8, edgecolor='black'))
+            
+            # 总标题
+            fig.suptitle(f'典型日{day_idx} - 节点相角分布（潮流验证）', 
+                        fontsize=15, fontweight='bold', y=0.995)
+            
+            plt.tight_layout(rect=[0, 0, 1, 0.995])
+            output_file = self.output_dir / f"08_day{day_idx}_voltage_angles.png"
             plt.savefig(output_file, dpi=300, bbox_inches='tight')
             plt.close()
             print(f"  ✓ 保存: {output_file.name}")

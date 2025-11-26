@@ -1,0 +1,1587 @@
+{
+  "metadata": {
+    "description": "湖南电网系统常量参数（91节点）",
+    "source": "data\\src\\Hunan_PSP_Input1107.xlsx",
+    "generated_at": "2025-11-21T12:48:25.920068",
+    "num_buses": 91,
+    "num_lines": 115
+  },
+  "thermal_units": {
+    "G8": {
+      "bus_id": 8,
+      "bus_name": "湘华容",
+      "station": "火电厂: 湘华容500kV厂",
+      "pmax_mw": 2000.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 2000.0,
+      "ramp_down_mw": 2000.0
+    },
+    "G9": {
+      "bus_id": 9,
+      "bus_name": "湘华岳",
+      "station": "火电厂: 湘华岳三期厂",
+      "pmax_mw": 900.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 900.0,
+      "ramp_down_mw": 900.0
+    },
+    "G21": {
+      "bus_id": 21,
+      "bus_name": "湘宝电",
+      "station": "火电厂: 湘宝庆500kV厂",
+      "pmax_mw": 660.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 660.0,
+      "ramp_down_mw": 660.0
+    },
+    "G25": {
+      "bus_id": 25,
+      "bus_name": "湘岳州",
+      "station": "火电厂: 湘岳州电厂",
+      "pmax_mw": 2000.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 2000.0,
+      "ramp_down_mw": 2000.0
+    },
+    "G29": {
+      "bus_id": 29,
+      "bus_name": "湘常德",
+      "station": "火电厂: 湘常德500kV厂",
+      "pmax_mw": 660.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 660.0,
+      "ramp_down_mw": 660.0
+    },
+    "G31": {
+      "bus_id": 31,
+      "bus_name": "湘平电",
+      "station": "火电厂: 湘平江电厂",
+      "pmax_mw": 2000.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 2000.0,
+      "ramp_down_mw": 2000.0
+    },
+    "G32": {
+      "bus_id": 32,
+      "bus_name": "湘庆二",
+      "station": "火电厂: 湘宝庆二期厂",
+      "pmax_mw": 2000.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 2000.0,
+      "ramp_down_mw": 2000.0
+    },
+    "G37": {
+      "bus_id": 37,
+      "bus_name": "湘攸县",
+      "station": "火电厂: 湘攸县500kV厂",
+      "pmax_mw": 630.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 630.0,
+      "ramp_down_mw": 630.0
+    },
+    "G42": {
+      "bus_id": 42,
+      "bus_name": "湘株新",
+      "station": "火电厂: 湘株洲新厂",
+      "pmax_mw": 2000.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 2000.0,
+      "ramp_down_mw": 2000.0
+    },
+    "G49": {
+      "bus_id": 49,
+      "bus_name": "湘永州",
+      "station": "火电厂: 湘永州500厂",
+      "pmax_mw": 1000.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 1000.0,
+      "ramp_down_mw": 1000.0
+    },
+    "G55": {
+      "bus_id": 55,
+      "bus_name": "湘潭电",
+      "station": "火电厂: 湘湘潭500kV厂",
+      "pmax_mw": 2600.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 2600.0,
+      "ramp_down_mw": 2600.0
+    },
+    "G60": {
+      "bus_id": 60,
+      "bus_name": "湘益三",
+      "station": "火电厂: 湘益阳三期厂",
+      "pmax_mw": 2000.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 2000.0,
+      "ramp_down_mw": 2000.0
+    },
+    "G61": {
+      "bus_id": 61,
+      "bus_name": "湘益阳",
+      "station": "火电厂: 湘益阳500kV厂",
+      "pmax_mw": 1200.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 1200.0,
+      "ramp_down_mw": 1200.0
+    },
+    "G62": {
+      "bus_id": 62,
+      "bus_name": "湘石三",
+      "station": "火电厂: 湘石门三期",
+      "pmax_mw": 1320.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 1320.0,
+      "ramp_down_mw": 1320.0
+    },
+    "G63": {
+      "bus_id": 63,
+      "bus_name": "湘石二",
+      "station": "火电厂: 湘石门二期",
+      "pmax_mw": 600.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 600.0,
+      "ramp_down_mw": 600.0
+    },
+    "G78": {
+      "bus_id": 78,
+      "bus_name": "湘金竹",
+      "station": "火电厂: 湘金竹山500kV厂",
+      "pmax_mw": 1200.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 1200.0,
+      "ramp_down_mw": 1200.0
+    },
+    "G89": {
+      "bus_id": 89,
+      "bus_name": "湘黔东",
+      "station": "火电厂: 湘黔东电厂",
+      "pmax_mw": 1200.0,
+      "pmin_mw": 0.0,
+      "cost_coef": 300.0,
+      "ramp_up_mw": 1200.0,
+      "ramp_down_mw": 1200.0
+    }
+  },
+  "hydro_units": {
+    "H1": {
+      "bus_id": 1,
+      "bus_name": "湘三板溪",
+      "station": "水电站: 湘三板溪厂",
+      "pmax_mw": 750.0,
+      "pmin_mw": 0.0,
+      "daily_limit_mwh": 7200.0,
+      "ramp_up_mw": 750.0,
+      "ramp_down_mw": 750.0,
+      "generation_cost": 0.0
+    },
+    "H6": {
+      "bus_id": 6,
+      "bus_name": "湘五强",
+      "station": "水电站: 湘五强溪厂",
+      "pmax_mw": 1000.0,
+      "pmin_mw": 0.0,
+      "daily_limit_mwh": 9600.0,
+      "ramp_up_mw": 1000.0,
+      "ramp_down_mw": 1000.0,
+      "generation_cost": 0.0
+    },
+    "H36": {
+      "bus_id": 36,
+      "bus_name": "湘托口",
+      "station": "水电站: 湘托口厂",
+      "pmax_mw": 600.0,
+      "pmin_mw": 0.0,
+      "daily_limit_mwh": 5760.0,
+      "ramp_up_mw": 600.0,
+      "ramp_down_mw": 600.0,
+      "generation_cost": 0.0
+    },
+    "H59": {
+      "bus_id": 59,
+      "bus_name": "湘白市",
+      "station": "水电站: 湘白市厂",
+      "pmax_mw": 280.0,
+      "pmin_mw": 0.0,
+      "daily_limit_mwh": 2688.0,
+      "ramp_up_mw": 280.0,
+      "ramp_down_mw": 280.0,
+      "generation_cost": 0.0
+    }
+  },
+  "existing_psh": {
+    "PSH19": {
+      "bus_id": 19,
+      "bus_name": "湘安抽",
+      "station": "抽蓄电站: 湘安化抽蓄厂",
+      "power_capacity_mw": 2400.0,
+      "energy_capacity_mwh": 4800.0,
+      "efficiency": 0.75,
+      "note": "已建抽蓄，按1:2功率容量配比"
+    },
+    "PSH30": {
+      "bus_id": 30,
+      "bus_name": "湘平抽",
+      "station": "抽蓄电站: 湘平江抽蓄厂",
+      "power_capacity_mw": 1400.0,
+      "energy_capacity_mwh": 2800.0,
+      "efficiency": 0.75,
+      "note": "已建抽蓄，按1:2功率容量配比"
+    },
+    "PSH88": {
+      "bus_id": 88,
+      "bus_name": "湘黑麋峰",
+      "station": "抽蓄电站: 湘黑麋峰厂",
+      "power_capacity_mw": 1200.0,
+      "energy_capacity_mwh": 2400.0,
+      "efficiency": 0.75,
+      "note": "已建抽蓄，按1:2功率容量配比"
+    }
+  },
+  "transmission_lines": {
+    "L1": {
+      "from_bus": 1,
+      "to_bus": 2,
+      "reactance_pu": 0.0001,
+      "capacity_mw": 1818.65
+    },
+    "L2": {
+      "from_bus": 2,
+      "to_bus": 59,
+      "reactance_pu": 0.00696,
+      "capacity_mw": 1818.65
+    },
+    "L3": {
+      "from_bus": 3,
+      "to_bus": 37,
+      "reactance_pu": 0.00102,
+      "capacity_mw": 3106.26
+    },
+    "L4": {
+      "from_bus": 4,
+      "to_bus": 14,
+      "reactance_pu": 0.00151,
+      "capacity_mw": 5164.98
+    },
+    "L5": {
+      "from_bus": 4,
+      "to_bus": 53,
+      "reactance_pu": 0.0092,
+      "capacity_mw": 3964.66
+    },
+    "L6": {
+      "from_bus": 6,
+      "to_bus": 7,
+      "reactance_pu": 0.01791,
+      "capacity_mw": 1800.47
+    },
+    "L7": {
+      "from_bus": 6,
+      "to_bus": 23,
+      "reactance_pu": 0.0078,
+      "capacity_mw": 1800.47
+    },
+    "L8": {
+      "from_bus": 6,
+      "to_bus": 34,
+      "reactance_pu": 0.00757,
+      "capacity_mw": 3964.66
+    },
+    "L9": {
+      "from_bus": 8,
+      "to_bus": 53,
+      "reactance_pu": 0.00274,
+      "capacity_mw": 7929.32
+    },
+    "L10": {
+      "from_bus": 9,
+      "to_bus": 44,
+      "reactance_pu": 0.00072,
+      "capacity_mw": 4306.58
+    },
+    "L11": {
+      "from_bus": 10,
+      "to_bus": 45,
+      "reactance_pu": 0.00151,
+      "capacity_mw": 9129.64
+    },
+    "L12": {
+      "from_bus": 10,
+      "to_bus": 86,
+      "reactance_pu": 0.00784,
+      "capacity_mw": 2582.49
+    },
+    "L13": {
+      "from_bus": 11,
+      "to_bus": 13,
+      "reactance_pu": 0.00083,
+      "capacity_mw": 11893.98
+    },
+    "L14": {
+      "from_bus": 11,
+      "to_bus": 67,
+      "reactance_pu": 0.0011,
+      "capacity_mw": 7929.32
+    },
+    "L15": {
+      "from_bus": 12,
+      "to_bus": 39,
+      "reactance_pu": 0.00336,
+      "capacity_mw": 4306.58
+    },
+    "L16": {
+      "from_bus": 14,
+      "to_bus": 15,
+      "reactance_pu": 5e-05,
+      "capacity_mw": 5164.98
+    },
+    "L17": {
+      "from_bus": 14,
+      "to_bus": 18,
+      "reactance_pu": 0.00254,
+      "capacity_mw": 7929.32
+    },
+    "L18": {
+      "from_bus": 16,
+      "to_bus": 5,
+      "reactance_pu": 0.00125,
+      "capacity_mw": 6547.15
+    },
+    "L19": {
+      "from_bus": 16,
+      "to_bus": 87,
+      "reactance_pu": 0.00202,
+      "capacity_mw": 5164.98
+    },
+    "L20": {
+      "from_bus": 18,
+      "to_bus": 10,
+      "reactance_pu": 0.00242,
+      "capacity_mw": 7929.32
+    },
+    "L21": {
+      "from_bus": 19,
+      "to_bus": 18,
+      "reactance_pu": 0.00747,
+      "capacity_mw": 3964.66
+    },
+    "L22": {
+      "from_bus": 19,
+      "to_bus": 45,
+      "reactance_pu": 0.00598,
+      "capacity_mw": 3964.66
+    },
+    "L23": {
+      "from_bus": 20,
+      "to_bus": 11,
+      "reactance_pu": 0.00797,
+      "capacity_mw": 3964.66
+    },
+    "L24": {
+      "from_bus": 20,
+      "to_bus": 50,
+      "reactance_pu": 0.00259,
+      "capacity_mw": 5164.98
+    },
+    "L25": {
+      "from_bus": 20,
+      "to_bus": 76,
+      "reactance_pu": 0.01483,
+      "capacity_mw": 2582.49
+    },
+    "L26": {
+      "from_bus": 20,
+      "to_bus": 84,
+      "reactance_pu": 0.0101,
+      "capacity_mw": 2153.29
+    },
+    "L27": {
+      "from_bus": 21,
+      "to_bus": 84,
+      "reactance_pu": 0.00087,
+      "capacity_mw": 2153.29
+    },
+    "L28": {
+      "from_bus": 23,
+      "to_bus": 22,
+      "reactance_pu": 0.0001,
+      "capacity_mw": 2582.49
+    },
+    "L29": {
+      "from_bus": 23,
+      "to_bus": 24,
+      "reactance_pu": 0.0001,
+      "capacity_mw": 2582.49
+    },
+    "L30": {
+      "from_bus": 23,
+      "to_bus": 28,
+      "reactance_pu": 0.00296,
+      "capacity_mw": 2582.49
+    },
+    "L31": {
+      "from_bus": 24,
+      "to_bus": 71,
+      "reactance_pu": 0.0167,
+      "capacity_mw": 1829.57
+    },
+    "L32": {
+      "from_bus": 25,
+      "to_bus": 26,
+      "reactance_pu": 0.00015,
+      "capacity_mw": 7929.32
+    },
+    "L33": {
+      "from_bus": 26,
+      "to_bus": 38,
+      "reactance_pu": 0.00168,
+      "capacity_mw": 5688.75
+    },
+    "L34": {
+      "from_bus": 26,
+      "to_bus": 66,
+      "reactance_pu": 0.00244,
+      "capacity_mw": 5688.75
+    },
+    "L35": {
+      "from_bus": 27,
+      "to_bus": 67,
+      "reactance_pu": 0.00734,
+      "capacity_mw": 5164.98
+    },
+    "L36": {
+      "from_bus": 27,
+      "to_bus": 71,
+      "reactance_pu": 0.00076,
+      "capacity_mw": 5164.98
+    },
+    "L37": {
+      "from_bus": 28,
+      "to_bus": 14,
+      "reactance_pu": 0.00712,
+      "capacity_mw": 2582.49
+    },
+    "L38": {
+      "from_bus": 28,
+      "to_bus": 15,
+      "reactance_pu": 0.0075,
+      "capacity_mw": 2582.49
+    },
+    "L39": {
+      "from_bus": 28,
+      "to_bus": 28,
+      "reactance_pu": 0.0001,
+      "capacity_mw": 2582.49
+    },
+    "L40": {
+      "from_bus": 29,
+      "to_bus": 28,
+      "reactance_pu": 0.00064,
+      "capacity_mw": 7929.32
+    },
+    "L41": {
+      "from_bus": 30,
+      "to_bus": 54,
+      "reactance_pu": 0.00408,
+      "capacity_mw": 3106.26
+    },
+    "L42": {
+      "from_bus": 31,
+      "to_bus": 75,
+      "reactance_pu": 0.00027,
+      "capacity_mw": 7929.32
+    },
+    "L43": {
+      "from_bus": 32,
+      "to_bus": 43,
+      "reactance_pu": 0.00074,
+      "capacity_mw": 7929.32
+    },
+    "L44": {
+      "from_bus": 33,
+      "to_bus": 12,
+      "reactance_pu": 0.0017,
+      "capacity_mw": 7929.32
+    },
+    "L45": {
+      "from_bus": 34,
+      "to_bus": 23,
+      "reactance_pu": 0.01155,
+      "capacity_mw": 3106.26
+    },
+    "L46": {
+      "from_bus": 34,
+      "to_bus": 34,
+      "reactance_pu": 5e-05,
+      "capacity_mw": 5164.98
+    },
+    "L47": {
+      "from_bus": 35,
+      "to_bus": 57,
+      "reactance_pu": 0.00647,
+      "capacity_mw": 3964.66
+    },
+    "L48": {
+      "from_bus": 36,
+      "to_bus": 57,
+      "reactance_pu": 0.0038,
+      "capacity_mw": 2582.49
+    },
+    "L49": {
+      "from_bus": 39,
+      "to_bus": 80,
+      "reactance_pu": 0.00046,
+      "capacity_mw": 5164.98
+    },
+    "L50": {
+      "from_bus": 40,
+      "to_bus": 54,
+      "reactance_pu": 0.00199,
+      "capacity_mw": 3964.66
+    },
+    "L51": {
+      "from_bus": 40,
+      "to_bus": 75,
+      "reactance_pu": 0.00498,
+      "capacity_mw": 3964.66
+    },
+    "L52": {
+      "from_bus": 41,
+      "to_bus": 71,
+      "reactance_pu": 0.00061,
+      "capacity_mw": 7929.32
+    },
+    "L53": {
+      "from_bus": 41,
+      "to_bus": 91,
+      "reactance_pu": 0.00314,
+      "capacity_mw": 7929.32
+    },
+    "L54": {
+      "from_bus": 42,
+      "to_bus": 12,
+      "reactance_pu": 0.00102,
+      "capacity_mw": 7929.32
+    },
+    "L55": {
+      "from_bus": 43,
+      "to_bus": 67,
+      "reactance_pu": 0.00918,
+      "capacity_mw": 2582.49
+    },
+    "L56": {
+      "from_bus": 44,
+      "to_bus": 38,
+      "reactance_pu": 0.00092,
+      "capacity_mw": 4306.58
+    },
+    "L57": {
+      "from_bus": 44,
+      "to_bus": 75,
+      "reactance_pu": 0.00809,
+      "capacity_mw": 3964.66
+    },
+    "L58": {
+      "from_bus": 45,
+      "to_bus": 7,
+      "reactance_pu": 0.0001,
+      "capacity_mw": 2582.49
+    },
+    "L59": {
+      "from_bus": 45,
+      "to_bus": 17,
+      "reactance_pu": 0.00199,
+      "capacity_mw": 3964.66
+    },
+    "L60": {
+      "from_bus": 45,
+      "to_bus": 45,
+      "reactance_pu": 3e-05,
+      "capacity_mw": 7747.47
+    },
+    "L61": {
+      "from_bus": 45,
+      "to_bus": 46,
+      "reactance_pu": 5e-05,
+      "capacity_mw": 5164.98
+    },
+    "L62": {
+      "from_bus": 47,
+      "to_bus": 72,
+      "reactance_pu": 0.00423,
+      "capacity_mw": 3964.66
+    },
+    "L63": {
+      "from_bus": 47,
+      "to_bus": 85,
+      "reactance_pu": 0.01288,
+      "capacity_mw": 3964.66
+    },
+    "L64": {
+      "from_bus": 48,
+      "to_bus": 64,
+      "reactance_pu": 0.00249,
+      "capacity_mw": 7929.32
+    },
+    "L65": {
+      "from_bus": 49,
+      "to_bus": 20,
+      "reactance_pu": 0.00344,
+      "capacity_mw": 3964.66
+    },
+    "L66": {
+      "from_bus": 50,
+      "to_bus": 64,
+      "reactance_pu": 0.00582,
+      "capacity_mw": 5164.98
+    },
+    "L67": {
+      "from_bus": 51,
+      "to_bus": 80,
+      "reactance_pu": 0.00344,
+      "capacity_mw": 6547.15
+    },
+    "L68": {
+      "from_bus": 54,
+      "to_bus": 5,
+      "reactance_pu": 0.00283,
+      "capacity_mw": 7929.32
+    },
+    "L69": {
+      "from_bus": 54,
+      "to_bus": 81,
+      "reactance_pu": 0.00194,
+      "capacity_mw": 7929.32
+    },
+    "L70": {
+      "from_bus": 55,
+      "to_bus": 5,
+      "reactance_pu": 0.00269,
+      "capacity_mw": 2582.49
+    },
+    "L71": {
+      "from_bus": 56,
+      "to_bus": 15,
+      "reactance_pu": 0.0132,
+      "capacity_mw": 2582.49
+    },
+    "L72": {
+      "from_bus": 56,
+      "to_bus": 28,
+      "reactance_pu": 0.00735,
+      "capacity_mw": 2582.49
+    },
+    "L73": {
+      "from_bus": 56,
+      "to_bus": 53,
+      "reactance_pu": 0.00657,
+      "capacity_mw": 3964.66
+    },
+    "L74": {
+      "from_bus": 57,
+      "to_bus": 57,
+      "reactance_pu": 5e-05,
+      "capacity_mw": 5164.98
+    },
+    "L75": {
+      "from_bus": 57,
+      "to_bus": 82,
+      "reactance_pu": 0.01585,
+      "capacity_mw": 2153.29
+    },
+    "L76": {
+      "from_bus": 58,
+      "to_bus": 84,
+      "reactance_pu": 0.01653,
+      "capacity_mw": 2120.55
+    },
+    "L77": {
+      "from_bus": 61,
+      "to_bus": 14,
+      "reactance_pu": 0.00056,
+      "capacity_mw": 3659.14
+    },
+    "L78": {
+      "from_bus": 62,
+      "to_bus": 23,
+      "reactance_pu": 0.00793,
+      "capacity_mw": 2582.49
+    },
+    "L79": {
+      "from_bus": 63,
+      "to_bus": 62,
+      "reactance_pu": 0.0002,
+      "capacity_mw": 3964.66
+    },
+    "L80": {
+      "from_bus": 65,
+      "to_bus": 35,
+      "reactance_pu": 0.01394,
+      "capacity_mw": 3964.66
+    },
+    "L81": {
+      "from_bus": 65,
+      "to_bus": 45,
+      "reactance_pu": 0.00241,
+      "capacity_mw": 6212.52
+    },
+    "L82": {
+      "from_bus": 66,
+      "to_bus": 52,
+      "reactance_pu": 0.00461,
+      "capacity_mw": 2582.49
+    },
+    "L83": {
+      "from_bus": 69,
+      "to_bus": 57,
+      "reactance_pu": 0.00184,
+      "capacity_mw": 4306.58
+    },
+    "L84": {
+      "from_bus": 69,
+      "to_bus": 59,
+      "reactance_pu": 0.00339,
+      "capacity_mw": 1833.2
+    },
+    "L85": {
+      "from_bus": 69,
+      "to_bus": 68,
+      "reactance_pu": 0.0001,
+      "capacity_mw": 2120.55
+    },
+    "L86": {
+      "from_bus": 69,
+      "to_bus": 70,
+      "reactance_pu": 0.0001,
+      "capacity_mw": 2153.29
+    },
+    "L87": {
+      "from_bus": 71,
+      "to_bus": 60,
+      "reactance_pu": 0.00292,
+      "capacity_mw": 5164.98
+    },
+    "L88": {
+      "from_bus": 73,
+      "to_bus": 13,
+      "reactance_pu": 0.00352,
+      "capacity_mw": 6547.15
+    },
+    "L89": {
+      "from_bus": 73,
+      "to_bus": 72,
+      "reactance_pu": 0.00415,
+      "capacity_mw": 6547.15
+    },
+    "L90": {
+      "from_bus": 74,
+      "to_bus": 35,
+      "reactance_pu": 0.00797,
+      "capacity_mw": 3964.66
+    },
+    "L91": {
+      "from_bus": 74,
+      "to_bus": 57,
+      "reactance_pu": 0.01125,
+      "capacity_mw": 3964.66
+    },
+    "L92": {
+      "from_bus": 76,
+      "to_bus": 69,
+      "reactance_pu": 0.01075,
+      "capacity_mw": 2582.49
+    },
+    "L93": {
+      "from_bus": 77,
+      "to_bus": 64,
+      "reactance_pu": 0.00454,
+      "capacity_mw": 7070.92
+    },
+    "L94": {
+      "from_bus": 77,
+      "to_bus": 72,
+      "reactance_pu": 0.001,
+      "capacity_mw": 7070.92
+    },
+    "L95": {
+      "from_bus": 78,
+      "to_bus": 65,
+      "reactance_pu": 0.00108,
+      "capacity_mw": 6212.52
+    },
+    "L96": {
+      "from_bus": 79,
+      "to_bus": 4,
+      "reactance_pu": 0.00252,
+      "capacity_mw": 5164.98
+    },
+    "L97": {
+      "from_bus": 79,
+      "to_bus": 52,
+      "reactance_pu": 0.00107,
+      "capacity_mw": 5164.98
+    },
+    "L98": {
+      "from_bus": 80,
+      "to_bus": 81,
+      "reactance_pu": 0.00061,
+      "capacity_mw": 5164.98
+    },
+    "L99": {
+      "from_bus": 81,
+      "to_bus": 52,
+      "reactance_pu": 0.00305,
+      "capacity_mw": 1136.66
+    },
+    "L100": {
+      "from_bus": 81,
+      "to_bus": 66,
+      "reactance_pu": 0.00478,
+      "capacity_mw": 3964.66
+    },
+    "L101": {
+      "from_bus": 84,
+      "to_bus": 17,
+      "reactance_pu": 0.00647,
+      "capacity_mw": 3964.66
+    },
+    "L102": {
+      "from_bus": 84,
+      "to_bus": 43,
+      "reactance_pu": 0.00357,
+      "capacity_mw": 2582.49
+    },
+    "L103": {
+      "from_bus": 84,
+      "to_bus": 82,
+      "reactance_pu": 0.0001,
+      "capacity_mw": 2153.29
+    },
+    "L104": {
+      "from_bus": 84,
+      "to_bus": 83,
+      "reactance_pu": 0.0001,
+      "capacity_mw": 2153.29
+    },
+    "L105": {
+      "from_bus": 84,
+      "to_bus": 84,
+      "reactance_pu": 0.0001,
+      "capacity_mw": 2582.49
+    },
+    "L106": {
+      "from_bus": 85,
+      "to_bus": 3,
+      "reactance_pu": 0.00357,
+      "capacity_mw": 6212.52
+    },
+    "L107": {
+      "from_bus": 85,
+      "to_bus": 12,
+      "reactance_pu": 0.00455,
+      "capacity_mw": 7929.32
+    },
+    "L108": {
+      "from_bus": 85,
+      "to_bus": 13,
+      "reactance_pu": 0.00378,
+      "capacity_mw": 5164.98
+    },
+    "L109": {
+      "from_bus": 86,
+      "to_bus": 33,
+      "reactance_pu": 0.00148,
+      "capacity_mw": 7929.32
+    },
+    "L110": {
+      "from_bus": 86,
+      "to_bus": 87,
+      "reactance_pu": 0.00107,
+      "capacity_mw": 9129.64
+    },
+    "L111": {
+      "from_bus": 88,
+      "to_bus": 52,
+      "reactance_pu": 0.00162,
+      "capacity_mw": 1363.99
+    },
+    "L112": {
+      "from_bus": 89,
+      "to_bus": 70,
+      "reactance_pu": 0.00996,
+      "capacity_mw": 2153.29
+    },
+    "L113": {
+      "from_bus": 89,
+      "to_bus": 90,
+      "reactance_pu": 0.0001,
+      "capacity_mw": 2153.29
+    },
+    "L114": {
+      "from_bus": 90,
+      "to_bus": 69,
+      "reactance_pu": 0.00999,
+      "capacity_mw": 2153.29
+    },
+    "L115": {
+      "from_bus": 91,
+      "to_bus": 81,
+      "reactance_pu": 0.00036,
+      "capacity_mw": 7929.32
+    }
+  },
+  "buses": {
+    "1": {
+      "bus_name": "湘三板溪",
+      "station": "水电站: 湘三板溪厂",
+      "has_thermal": false,
+      "has_hydro": true,
+      "has_psh": false
+    },
+    "2": {
+      "bus_name": "湘三白",
+      "station": "水电站: 湘三板溪厂",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "3": {
+      "bus_name": "湘东南",
+      "station": "变电站: 湘湘东南站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "4": {
+      "bus_name": "湘东府",
+      "station": "变电站: 湘东府站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "5": {
+      "bus_name": "湘云田",
+      "station": "变电站: 湘云田站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "6": {
+      "bus_name": "湘五强",
+      "station": "水电站: 湘五强溪厂",
+      "has_thermal": false,
+      "has_hydro": true,
+      "has_psh": false
+    },
+    "7": {
+      "bus_name": "湘五民",
+      "station": "变电站: 湘民丰站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "8": {
+      "bus_name": "湘华容",
+      "station": "火电厂: 湘华容500kV厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "9": {
+      "bus_name": "湘华岳",
+      "station": "火电厂: 湘华岳三期厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "10": {
+      "bus_name": "湘南岸",
+      "station": "变电站: 湘南岸",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "11": {
+      "bus_name": "湘南换",
+      "station": "换流站: 湘南换站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "12": {
+      "bus_name": "湘古亭",
+      "station": "变电站: 湘古亭站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "13": {
+      "bus_name": "湘喜阳",
+      "station": "变电站: 湘喜阳站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "14": {
+      "bus_name": "湘复兴",
+      "station": "变电站: 湘复兴站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "15": {
+      "bus_name": "湘复孱",
+      "station": "变电站: 湘复兴站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "16": {
+      "bus_name": "湘大托",
+      "station": "变电站: 湘大托站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "17": {
+      "bus_name": "湘娄南",
+      "station": "变电站: 湘娄底南站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "18": {
+      "bus_name": "湘安宁",
+      "station": "变电站: 湘安宁站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "19": {
+      "bus_name": "湘安抽",
+      "station": "抽蓄电站: 湘安化抽蓄厂",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": true
+    },
+    "20": {
+      "bus_name": "湘宗元",
+      "station": "变电站: 湘宗元站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "21": {
+      "bus_name": "湘宝电",
+      "station": "火电厂: 湘宝庆500kV厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "22": {
+      "bus_name": "湘岗复",
+      "station": "变电站: 湘岗市站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "23": {
+      "bus_name": "湘岗市",
+      "station": "变电站: 湘岗市站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "24": {
+      "bus_name": "湘岗艾",
+      "station": "变电站: 湘岗市站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "25": {
+      "bus_name": "湘岳州",
+      "station": "火电厂: 湘岳州电厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "26": {
+      "bus_name": "湘岳开",
+      "station": "变电站: 湘岳州开关站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "27": {
+      "bus_name": "湘岳麓",
+      "station": "变电站: 湘岳麓站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "28": {
+      "bus_name": "湘常东",
+      "station": "变电站: 湘常德东站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "29": {
+      "bus_name": "湘常德",
+      "station": "火电厂: 湘常德500kV厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "30": {
+      "bus_name": "湘平抽",
+      "station": "抽蓄电站: 湘平江抽蓄厂",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": true
+    },
+    "31": {
+      "bus_name": "湘平电",
+      "station": "火电厂: 湘平江电厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "32": {
+      "bus_name": "湘庆二",
+      "station": "火电厂: 湘宝庆二期厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "33": {
+      "bus_name": "湘建宁",
+      "station": "变电站: 湘建宁站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "34": {
+      "bus_name": "湘张家",
+      "station": "变电站: 湘张家界站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "35": {
+      "bus_name": "湘怀北",
+      "station": "变电站: 湘怀化北站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "36": {
+      "bus_name": "湘托口",
+      "station": "水电站: 湘托口厂",
+      "has_thermal": false,
+      "has_hydro": true,
+      "has_psh": false
+    },
+    "37": {
+      "bus_name": "湘攸县",
+      "station": "火电厂: 湘攸县500kV厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "38": {
+      "bus_name": "湘昆山",
+      "station": "变电站: 湘昆山站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "39": {
+      "bus_name": "湘星城",
+      "station": "变电站: 湘星城站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "40": {
+      "bus_name": "湘春华",
+      "station": "变电站: 湘春华站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "41": {
+      "bus_name": "湘望城",
+      "station": "变电站: 湘望城站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "42": {
+      "bus_name": "湘株新",
+      "station": "火电厂: 湘株洲新厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "43": {
+      "bus_name": "湘梁州",
+      "station": "变电站: 湘梁州站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "44": {
+      "bus_name": "湘楚湖",
+      "station": "变电站: 湘楚湖站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "45": {
+      "bus_name": "湘民丰",
+      "station": "变电站: 湘民丰站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "46": {
+      "bus_name": "湘民长",
+      "station": "变电站: 湘民丰站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "47": {
+      "bus_name": "湘水城",
+      "station": "变电站: 湘水城站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "48": {
+      "bus_name": "湘永南",
+      "station": "变电站: 湘永州南",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "49": {
+      "bus_name": "湘永州",
+      "station": "火电厂: 湘永州500厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "50": {
+      "bus_name": "湘永西",
+      "station": "变电站: 湘永州西站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "51": {
+      "bus_name": "湘汨罗",
+      "station": "变电站: 湘图冲站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "52": {
+      "bus_name": "湘沙坪",
+      "station": "变电站: 湘沙坪站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "53": {
+      "bus_name": "湘洞庭",
+      "station": "变电站: 湘洞庭站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "54": {
+      "bus_name": "湘浏阳",
+      "station": "变电站: 湘浏阳站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "55": {
+      "bus_name": "湘潭电",
+      "station": "火电厂: 湘湘潭500kV厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "56": {
+      "bus_name": "湘澧州",
+      "station": "变电站: 湘澧州站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "57": {
+      "bus_name": "湘牌楼",
+      "station": "变电站: 湘牌楼站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "58": {
+      "bus_name": "湘牌长",
+      "station": "变电站: 湘牌楼站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "59": {
+      "bus_name": "湘白市",
+      "station": "水电站: 湘白市厂",
+      "has_thermal": false,
+      "has_hydro": true,
+      "has_psh": false
+    },
+    "60": {
+      "bus_name": "湘益三",
+      "station": "火电厂: 湘益阳三期厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "61": {
+      "bus_name": "湘益阳",
+      "station": "火电厂: 湘益阳500kV厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "62": {
+      "bus_name": "湘石三",
+      "station": "火电厂: 湘石门三期",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "63": {
+      "bus_name": "湘石二",
+      "station": "火电厂: 湘石门二期",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "64": {
+      "bus_name": "湘紫霞",
+      "station": "变电站: 湘紫霞站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "65": {
+      "bus_name": "湘红光",
+      "station": "变电站: 湘红光站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "66": {
+      "bus_name": "湘罗城",
+      "station": "变电站: 湘罗城站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "67": {
+      "bus_name": "湘船山",
+      "station": "变电站: 湘船山站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "68": {
+      "bus_name": "湘艳宗",
+      "station": "变电站: 湘艳山红站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "69": {
+      "bus_name": "湘艳山",
+      "station": "变电站: 湘艳山红站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "70": {
+      "bus_name": "湘艳黔",
+      "station": "变电站: 湘艳山红站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "71": {
+      "bus_name": "湘艾家",
+      "station": "变电站: 湘艾家冲站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "72": {
+      "bus_name": "湘苏耽",
+      "station": "变电站: 湘苏耽站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "73": {
+      "bus_name": "湘衡南",
+      "station": "变电站: 湘衡阳南站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "74": {
+      "bus_name": "湘边城",
+      "station": "变电站: 湘边城站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "75": {
+      "bus_name": "湘连云",
+      "station": "变电站: 湘连云站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "76": {
+      "bus_name": "湘邵西",
+      "station": "变电站: 湘邵阳西站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "77": {
+      "bus_name": "湘郴西",
+      "station": "变电站: 湘郴州西站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "78": {
+      "bus_name": "湘金竹",
+      "station": "火电厂: 湘金竹山500kV厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "79": {
+      "bus_name": "湘长北",
+      "station": "变电站: 湘长沙北站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "80": {
+      "bus_name": "湘长县",
+      "station": "变电站: 湘长沙县站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "81": {
+      "bus_name": "湘长沙",
+      "station": "变电站: 湘长沙特高压",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "82": {
+      "bus_name": "湘长牌",
+      "station": "变电站: 湘长阳铺站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "83": {
+      "bus_name": "湘长船",
+      "station": "变电站: 湘长阳铺站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "84": {
+      "bus_name": "湘长阳",
+      "station": "变电站: 湘长阳铺站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "85": {
+      "bus_name": "湘雁城",
+      "station": "变电站: 湘雁城站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "86": {
+      "bus_name": "湘韶山",
+      "station": "换流站: 湘韶山换站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "87": {
+      "bus_name": "湘鹤岭",
+      "station": "变电站: 湘鹤岭站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "88": {
+      "bus_name": "湘黑麋峰",
+      "station": "抽蓄电站: 湘黑麋峰厂",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": true
+    },
+    "89": {
+      "bus_name": "湘黔东",
+      "station": "火电厂: 湘黔东电厂",
+      "has_thermal": true,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "90": {
+      "bus_name": "湘黔艳",
+      "station": "火电厂: 湘黔东电厂",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    },
+    "91": {
+      "bus_name": "湘鼎功",
+      "station": "变电站: 湘鼎功站",
+      "has_thermal": false,
+      "has_hydro": false,
+      "has_psh": false
+    }
+  }
+}

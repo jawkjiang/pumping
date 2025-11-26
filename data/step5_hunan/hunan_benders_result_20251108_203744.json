@@ -1,0 +1,22 @@
+{
+  "feasible": true,
+  "converged": true,
+  "iterations": 13,
+  "gap": -0.01876714506990256,
+  "investment_cost": 156000000.02249998,
+  "operation_cost": 29905670703.61829,
+  "objective": 30061670703.64079,
+  "iteration": 12,
+  "psh_capacity": {
+    "PSH_C4": {
+      "installed": true,
+      "power_mw": 6000.0,
+      "energy_mwh": 6500.001384831594
+    },
+    "PSH_C5": {
+      "installed": true,
+      "power_mw": 6000.0,
+      "energy_mwh": 6499.998617043405
+    }
+  }
+}
