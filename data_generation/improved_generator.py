@@ -51,6 +51,8 @@ class ImprovedDataGenerator:
         
         try:
             df = pd.read_csv(csv_path, index_col=0)
+            # 将列名转换为整数（CSV列名可能是字符串）
+            df.columns = df.columns.astype(int)
             return df
         except Exception as e:
             print(f"  ✗ 加载{month}月外受电数据失败: {e}")
@@ -148,14 +150,18 @@ class ImprovedDataGenerator:
                     
                     # 从外受电数据中获取该小时
                     renewable_hour_values = {}
-                    for bus_id in [11, 81, 86]:
-                        if bus_id in renewable_adjusted.columns:
-                            # 获取对应小时的值
-                            hour_label = f"Hour {hour_idx + 1}"
-                            if hour_label in renewable_adjusted.index:
-                                renewable_hour_values[bus_id] = float(
-                                    renewable_adjusted.loc[hour_label, bus_id]
-                                )
+                    hour_label = f"Hour {hour_idx + 1}"
+                    
+                    # 检查该小时是否存在于外受电数据中
+                    if hour_label in renewable_adjusted.index:
+                        for bus_id in [11, 81, 86]:
+                            if bus_id in renewable_adjusted.columns:
+                                try:
+                                    value = float(renewable_adjusted.loc[hour_label, bus_id])
+                                    if value > 0:  # 只保存非零值
+                                        renewable_hour_values[bus_id] = value
+                                except (KeyError, ValueError, TypeError):
+                                    pass
                     
                     # 合并
                     merged_hour = {

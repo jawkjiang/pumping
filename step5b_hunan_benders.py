@@ -774,7 +774,7 @@ class HunanGridBendersModel:
         for line in self.transmission_lines.values():
             for t in T:
                 flow = line.get_flow(t)
-                capacity = line.params.capacity_mw * 0.80  # 允许10%过载
+                capacity = line.params.capacity_mw * 0.99  # 允许10%过载
                 model.addConstr(flow <= capacity, name=f"line_cap_pos_{line.params.line_id}_t{t}")
                 model.addConstr(flow >= -capacity, name=f"line_cap_neg_{line.params.line_id}_t{t}")
         
