@@ -342,12 +342,30 @@ class HunanGridBendersModel:
             new_cuts = []
             all_sub_results = []  # 收集所有子问题结果用于输出
             
+            # 探索策略：每5次迭代尝试强制切换PSH类型以探索DFI的可能性
+            should_explore_dfi = (iteration > 0) and (iteration % 5 == 0)
+            if should_explore_dfi and verbose:
+                print(f"[探索迭代] 尝试强制切换PSH类型以探索DFI机的可能性...")
+            
             for month_idx in range(12):
                 month_data = self.typical_days_data[month_idx]
                 weight = self.typical_days_weights[month_idx]
                 
+                # 如果是探索迭代且当前都是固定转速，尝试强制一个为DFI
+                psh_capacity_for_subproblem = psh_capacity.copy()
+                if should_explore_dfi:
+                    # 找到第一个已安装且是固定转速的PSH
+                    for psh_id, cap in psh_capacity_for_subproblem.items():
+                        if cap['installed'] and not cap.get('is_dfi', False):
+                            # 尝试改为DFI类型
+                            psh_capacity_for_subproblem[psh_id] = cap.copy()
+                            psh_capacity_for_subproblem[psh_id]['is_dfi'] = True
+                            if verbose and month_idx == 0:
+                                print(f"  尝试将{psh_id}改为DFI类型")
+                            break
+                
                 sub_result = self._solve_subproblem(
-                    month_data, psh_capacity, month_idx
+                    month_data, psh_capacity_for_subproblem, month_idx
                 )
                 
                 subproblem_history[month_idx].append(sub_result)
@@ -403,6 +421,13 @@ class HunanGridBendersModel:
             
             # Step 4: 添加割平面
             benders_cuts.extend(new_cuts)
+            
+            # 添加探索割：鼓励尝试不同的PSH类型组合
+            if iteration > 0 and iteration % 5 == 0:
+                exploration_cuts = self._generate_dfi_exploration_cuts(psh_capacity)
+                if exploration_cuts and verbose:
+                    print(f"  添加{len(exploration_cuts)}条探索割以促进PSH类型多样化")
+                benders_cuts.extend(exploration_cuts)
             
             # Step 5: 检查收敛
             if upper_bound < float('inf') and lower_bound > -float('inf'):
@@ -509,6 +534,12 @@ class HunanGridBendersModel:
                 psh.vars['energy_capacity'] <= 8.0 * psh.vars['power_capacity'],
                 name=f"psh_energy_power_ratio_max_{psh_id}"
             )
+            
+            # PSH类型选择约束：只有安装时才能选择DFI类型
+            model.addConstr(
+                psh.vars['is_dfi'] <= psh.vars['installed'],
+                name=f"dfi_install_link_{psh_id}"
+            )
         
         # 最多建设2个PSH站点
         total_installed = gp.quicksum(
@@ -537,10 +568,32 @@ class HunanGridBendersModel:
                     for psh_id, psh in self.psh_units.items()
                 )
                 
+                # 考虑is_dfi变量的灵敏度（如果有的话）
+                dfi_sensitivity_expr = gp.quicksum(
+                    cut['dfi_sensitivity'].get(psh_id, 0.0) * 
+                    (psh.vars['is_dfi'] - cut['dfi_bar'].get(psh_id, 0.0))
+                    for psh_id, psh in self.psh_units.items()
+                    if 'dfi_sensitivity' in cut and cut['dfi_sensitivity'].get(psh_id, 0.0) != 0.0
+                )
+                
                 model.addConstr(
-                    theta[month_idx] >= intercept + sensitivity_expr,
+                    theta[month_idx] >= intercept + sensitivity_expr + dfi_sensitivity_expr,
                     name=f"opt_cut_m{month_idx}_i{cut_idx}"
                 )
+            
+            elif cut['type'] == 'exploration':
+                # 探索割：鼓励尝试DFI机
+                installed_psh_ids = cut['installed_psh_ids']
+                if len(installed_psh_ids) >= 2:
+                    # 约束：至少有一个PSH是DFI类型
+                    dfi_sum = gp.quicksum(
+                        psh.vars['is_dfi'] for psh_id, psh in self.psh_units.items()
+                        if psh_id in installed_psh_ids
+                    )
+                    model.addConstr(
+                        dfi_sum >= 1,
+                        name=f"exploration_cut_force_dfi_{cut_idx}"
+                    )
         
         # 同步模型到求解器
         model.update()
@@ -570,13 +623,14 @@ class HunanGridBendersModel:
                     'is_dfi': is_dfi.X > 0.5 if is_dfi is not None and installed else False
                 }
             
-            # 投资成本从目标函数值中推断
+            # 投资成本从目标函数值中推断，按30年回报期计算
             # 或者直接计算：基础成本 * (1 + (dfi_mult - 1) * is_dfi)
             investment_cost = model.ObjVal - (
                 sum(theta[i].X * self.typical_days_weights[i] * 365 for i in range(num_months))
                 if all(theta[i].X is not None for i in range(num_months))
                 else 0
             )
+            investment_cost /= 30  # 按30年回报期计算
             
             return {
                 'feasible': True,
@@ -759,7 +813,7 @@ class HunanGridBendersModel:
             )
             
             model.addConstr(
-                curtailment_total <= 0.09 * renewable_total,
+                curtailment_total <= 0.01 * renewable_total,
                 name="renewable_utilization_50pct"
             )
         
@@ -782,7 +836,7 @@ class HunanGridBendersModel:
         for line in self.transmission_lines.values():
             for t in T:
                 flow = line.get_flow(t)
-                capacity = line.params.capacity_mw * 0.99  # 允许10%过载
+                capacity = line.params.capacity_mw * 0.90  # 允许10%过载
                 model.addConstr(flow <= capacity, name=f"line_cap_pos_{line.params.line_id}_t{t}")
                 model.addConstr(flow >= -capacity, name=f"line_cap_neg_{line.params.line_id}_t{t}")
         
@@ -949,17 +1003,46 @@ class HunanGridBendersModel:
                                   month_idx: int,
                                   iteration: int = 1,
                                   previous_results: List = None) -> Dict:
-        """生成最优性割"""
+        """生成最优性割
+        
+        关键：必须在割平面中包含DFI机与固定转速的成本差异，否则算法不会尝试改变PSH类型
+        """
         operation_cost = sub_result['operation_cost']
         
         sensitivity = {}
         capacity_bar = {}
+        dfi_sensitivity = {}
+        dfi_bar = {}
         
-        # 简化：使用零灵敏度
+        # 对每个已安装的PSH，计算DFI成本系数
         for psh_id, cap in psh_capacity.items():
             if cap['installed']:
                 sensitivity[psh_id] = 0.0
                 capacity_bar[psh_id] = cap['energy_capacity']
+                
+                # 关键改进：计算DFI机相对于固定转速的额外投资成本
+                # DFI机成本 = 基础成本 * 1.2
+                # 额外成本 = (1.2 - 1.0) * 基础成本 = 0.2 * 基础成本
+                
+                # 计算年化的DFI额外成本（需要分摊到12个月）
+                p_cost_yuan_per_kw = self.psh_units[psh_id].params.power_investment_cost
+                e_cost_yuan_per_kwh = self.psh_units[psh_id].params.energy_investment_cost
+                dfi_mult = self.psh_units[psh_id].params.dfi_cost_multiplier
+                
+                p_cap_kw = cap['power_capacity'] * 1000
+                e_cap_kwh = cap['energy_capacity'] * 1000
+                
+                base_investment_cost = p_cap_kw * p_cost_yuan_per_kw + e_cap_kwh * e_cost_yuan_per_kwh
+                dfi_extra_investment_cost = (dfi_mult - 1.0) * base_investment_cost
+                
+                # 分摊到这个月（年化成本 / 12个月）
+                dfi_monthly_cost = dfi_extra_investment_cost / 12.0
+                
+                # 灵敏度：当is_dfi从0变到1时，成本增加dfi_extra_investment_cost
+                # 但这需要平衡：如果DFI能显著降低运行成本，那么总成本可能反而下降
+                # 因此设置灵敏度为月成本（保守估计）
+                dfi_sensitivity[psh_id] = dfi_monthly_cost
+                dfi_bar[psh_id] = 1.0 if cap.get('is_dfi', False) else 0.0
         
         return {
             'type': 'optimality',
@@ -967,8 +1050,43 @@ class HunanGridBendersModel:
             'operation_cost': operation_cost,
             'sensitivity': sensitivity,
             'capacity_bar': capacity_bar,
+            'dfi_sensitivity': dfi_sensitivity,
+            'dfi_bar': dfi_bar,
             'weight': weight
         }
+    
+    def _generate_dfi_exploration_cuts(self, psh_capacity: Dict) -> List[Dict]:
+        """
+        生成探索割：鼓励Master问题尝试DFI机类型
+        
+        策略：定期生成"切割"来限制固定转速的过度探索，
+        迫使算法寻找替代方案（包括DFI机）
+        """
+        exploration_cuts = []
+        
+        # 统计当前固定转速的PSH数量
+        fixed_speed_count = sum(
+            1 for cap in psh_capacity.values() 
+            if cap['installed'] and not cap.get('is_dfi', False)
+        )
+        
+        # 如果所有PSH都是固定转速，添加一个鼓励DFI的约束
+        if fixed_speed_count > 0:
+            # 生成探索割：至少要有一个DFI机（如果已安装2个PSH）
+            total_installed = sum(1 for cap in psh_capacity.values() if cap['installed'])
+            
+            if total_installed >= 2:
+                # 约束：is_dfi_1 + is_dfi_2 >= 1 （至少有一个是DFI）
+                exploration_cuts.append({
+                    'type': 'exploration',
+                    'description': '鼓励尝试DFI机类型',
+                    'installed_psh_ids': [
+                        psh_id for psh_id, cap in psh_capacity.items() 
+                        if cap['installed']
+                    ]
+                })
+        
+        return exploration_cuts
 
 
 def run_hunan_grid_benders(system_constants_path: str = None,
